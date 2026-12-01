@@ -1,10 +1,9 @@
 export interface IndustryItem {
   id:
-    | "fintech-banking"
     | "healthcare"
     | "ecommerce-retail"
     | "education-edtech"
-    | "logistics-supply-chain"
+    | "digital-marketing"
     | "saas-enterprise";
   number: string;
   title: string;
@@ -14,16 +13,8 @@ export interface IndustryItem {
 
 export const INDUSTRIES_WE_SERVE: IndustryItem[] = [
   {
-    id: "fintech-banking",
-    number: "01",
-    title: "FinTech & Banking",
-    description:
-      "Digital wallets, payment orchestration layers, treasury dashboards, and reconciliation ledgers designed for high reliability and transparent financial workflows.",
-    focusAreas: "Payment Rails · Digital Wallets · Reconciliation Ledgers",
-  },
-  {
     id: "healthcare",
-    number: "02",
+    number: "01",
     title: "Healthcare",
     description:
       "Patient-centric web and mobile portals, telehealth consultation workflows, clinician scheduling tools, and structured care-coordination platforms.",
@@ -31,7 +22,7 @@ export const INDUSTRIES_WE_SERVE: IndustryItem[] = [
   },
   {
     id: "ecommerce-retail",
-    number: "03",
+    number: "02",
     title: "E-commerce & Retail",
     description:
       "Custom headless storefronts, frictionless multi-step checkout experiences, omnichannel inventory synchronization, and merchant analytics consoles.",
@@ -39,23 +30,23 @@ export const INDUSTRIES_WE_SERVE: IndustryItem[] = [
   },
   {
     id: "education-edtech",
-    number: "04",
+    number: "03",
     title: "Education & EdTech",
     description:
       "Interactive learning management systems, live cohort classrooms, curriculum authoring workspaces, and student progress tracking interfaces.",
     focusAreas: "LMS Platforms · Course Builders · Progress Analytics",
   },
   {
-    id: "logistics-supply-chain",
-    number: "05",
-    title: "Logistics & Supply Chain",
+    id: "digital-marketing",
+    number: "04",
+    title: "Digital Marketing",
     description:
-      "Real-time fleet dispatch consoles, shipment visibility portals, route coordination dashboards, and warehouse operations software.",
-    focusAreas: "Dispatch Consoles · Shipment Visibility · Fleet Operations",
+      "Full-funnel SEO intelligence portals, performance campaign dashboards, multi-channel attribution systems, and high-converting growth engines built for measurable ROI.",
+    focusAreas: "SEO & Attribution · Campaign Analytics · Conversion Funnels",
   },
   {
     id: "saas-enterprise",
-    number: "06",
+    number: "05",
     title: "SaaS & Enterprise",
     description:
       "Multi-tenant cloud software, role-based administration workspaces, self-serve billing systems, and bespoke internal platforms built to scale.",

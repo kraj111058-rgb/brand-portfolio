@@ -5,7 +5,7 @@ export interface Testimonial {
   role: string;
   company: string;
   location: string;
-  impact: string;
+  service: string;
 }
 
 export interface FaqItem {
@@ -18,129 +18,132 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: "t1",
     quote:
-      "Veloce Digital redesigned our fragmented fintech onboarding into a simple three-step mobile flow. Completion rose by 29 percentage points in the first month without adding support staff.",
+      "Nexvion Technologies simplified our multi-step onboarding into a clean mobile flow. Communication stayed transparent throughout every sprint and launch went smoothly.",
     author: "Marcus Vance",
-    role: "VP of Product",
+    role: "Product Lead",
     company: "Northstar Financial",
     location: "Austin, USA",
-    impact: "91% Onboarding Completion",
+    service: "Software & Apps",
   },
   {
     id: "t2",
     quote:
-      "Their engineering discipline feels like an in-house Silicon Valley team. We got clean TypeScript codebases, thoughtful component architecture, and zero missed sprint commitments.",
+      "The team felt like an extension of our own product group. We received well-structured TypeScript codebases, thoughtful UI, and reliable weekly progress demos.",
     author: "Dr. Elena Rostova",
-    role: "Chief Digital Officer",
+    role: "Digital Director",
     company: "MedCore Health",
     location: "London, UK",
-    impact: "42% Faster Triage",
+    service: "Web Development",
   },
   {
     id: "t3",
     quote:
-      "We hired two Flutter engineers and a product designer within four days. Six months later, they own our core customer app—now holding a 4.9-star rating.",
+      "Working directly with their design and engineering team helped us refine our visual brand and user experience ahead of our mobile product launch.",
     author: "Aarav Patel",
-    role: "Founder & CEO",
+    role: "Founder",
     company: "Voyage Global",
     location: "Toronto, Canada",
-    impact: "+165% Mobile Conversion",
+    service: "UI/UX & Branding",
   },
   {
     id: "t4",
     quote:
-      "Their AI engineering squad delivered our customer operations copilot in ten weeks. Automated documentation triage now resolves 68% of routine API inquiries with full auditability.",
+      "Their team built our internal documentation assistant quickly with practical human review steps, saving our support staff hours of manual ticket lookups every week.",
     author: "Sophia Lindqvist",
-    role: "VP of Engineering",
+    role: "Engineering Manager",
     company: "Kinetix Cloud",
     location: "Stockholm, Sweden",
-    impact: "68% Tier-1 Deflection",
+    service: "AI & Automation",
   },
   {
     id: "t5",
     quote:
-      "Replacing our legacy B2B portal moved wholesale reorders from fifteen minutes down to seconds. Real-time inventory sync scaled smoothly past $48M in annualized volume.",
+      "Moving away from manual spreadsheet ordering to a clean custom B2B storefront made reorders effortless for our wholesale buyers and streamlined inventory updates.",
     author: "Daniel Okafor",
-    role: "Co-Founder & CTO",
+    role: "Co-Founder",
     company: "Aura Wholesale",
     location: "Berlin, Germany",
-    impact: "3.1x Faster Reorders",
+    service: "E-commerce Solutions",
   },
   {
     id: "t6",
     quote:
-      "Batch overnight reports used to delay fraud checks for hours. Veloce Digital built a streaming detection workspace that scores transfers under 45ms and cut false reviews by 74%.",
+      "Nexvion rebuilt our website architecture and technical SEO from the ground up, improving page speed, search visibility, and inbound demo quality.",
     author: "Hannah Park",
-    role: "Head of Risk & Product",
-    company: "FinLedger Corp",
+    role: "Head of Growth",
+    company: "FinLedger",
     location: "Singapore",
-    impact: "<45ms Risk Scoring",
+    service: "SEO Services",
   },
 ];
 
 export const FAQS: FaqItem[] = [
   {
     id: "faq-1",
-    question: "How quickly can we kick off a new project or hire developers?",
+    question: "How quickly can we kick off a new project?",
     answer:
-      "For fixed-scope MVP builds, we begin technical discovery within 3–5 business days of scope alignment. For dedicated engineers or staff augmentation, we share vetted candidate profiles within 48 hours and onboard them directly into your workflow.",
+      "After an initial discovery call, we deliver a clear scope outline, recommended tech or marketing roadmap, and timeline within 24–48 business hours so work can begin within a few days.",
   },
   {
     id: "faq-2",
-    question: "Do we retain 100% ownership of the source code and IP?",
+    question: "Do we retain 100% ownership of our code, designs, and accounts?",
     answer:
-      "Yes, always. Every engagement begins with a mutual NDA and a clear agreement assigning 100% intellectual property, source code, design files, and cloud configurations directly to your organization.",
+      "Yes, always. Every engagement includes clear agreements assigning 100% ownership of source code, design files, ad accounts, analytics properties, and cloud configurations directly to you.",
   },
   {
     id: "faq-3",
-    question: "How do you manage time zones and daily communication?",
+    question: "How do you manage time zones and regular communication?",
     answer:
-      "Our engineering hubs align with US morning hours and full UK and European business hours, providing 4–6 hours of daily overlap. Every squad runs daily async updates in Slack, weekly live sprint demos, and shared Linear or Jira boards.",
+      "From our headquarters in Surat, India, we structure overlap hours to support US, UK, European, and APAC clients—with direct Slack or WhatsApp access, weekly demos, and live milestone boards.",
   },
   {
     id: "faq-4",
     question:
-      "Can you modernize an existing product instead of rebuilding from scratch?",
+      "Can you redesign or improve an existing website or software product?",
     answer:
-      "Yes. Roughly half of our engagements involve auditing and upgrading existing React, PHP, or mobile codebases—improving performance, migrating to modern TypeScript design systems, and resolving backend bottlenecks without halting releases.",
+      "Yes. Many startups and growing businesses bring us in to modernize existing websites, speed up React or PHP apps, fix technical SEO bottlenecks, and refresh conversion-focused UI/UX without starting over.",
   },
   {
     id: "faq-5",
-    question: "What kind of support do you provide after launch?",
+    question: "What kind of support and growth help do you offer after launch?",
     answer:
-      "Every build includes a 30-day post-launch warranty covering bug fixes and performance optimization. Afterward, you can continue with a flexible support retainer or transition smoothly with complete documentation and handover.",
+      "Every build includes a 30-day post-launch warranty for bug fixes and polish. Afterward, you can choose ongoing maintenance, SEO and digital marketing retainers, or full documentation handover.",
   },
   {
     id: "faq-6",
-    question: "What software services and industries do you specialize in?",
+    question: "What software, web, and marketing services do you specialize in?",
     answer:
-      "We engineer Web and SaaS platforms, native and cross-platform mobile apps, product UI/UX design systems, AI workflow automation, cloud modernization, and QA automation across FinTech, Healthcare, E-commerce, EdTech, Logistics, and B2B SaaS.",
+      "We deliver Web Development, Software & Apps, SEO Services, Digital Marketing, UI/UX & Branding, E-commerce Solutions, AI & Automation, and Cloud & IT Solutions tailored for startups, small businesses, e-commerce brands, and enterprises.",
   },
   {
     id: "faq-7",
-    question: "How are project pricing and delivery timelines structured?",
+    question: "How are pricing and delivery timelines structured for startups & SMBs?",
     answer:
-      "We work through fixed-scope product engagements or monthly dedicated engineering squads depending on your roadmap maturity. After technical discovery, we share a clear milestone plan, recommended team composition, and estimated sprint schedule tailored to your scope.",
+      "We keep pricing transparent through fixed-scope milestone packages for websites, MVPs, and stores, or flexible monthly retainers for SEO, digital marketing, and ongoing product engineering.",
   },
   {
     id: "faq-8",
-    question: "Can your engineers work alongside our internal development team?",
+    question: "Can you collaborate directly with our internal team or founders?",
     answer:
-      "Yes. Whether you need a complete cross-functional squad or vetted frontend, backend, mobile, AI, or QA specialists, our engineers integrate directly into your existing Slack channels, Jira or Linear boards, and GitHub workflows.",
+      "Yes. As a founder-led, agile team, we work closely alongside founders, in-house marketers, and internal developers using GitHub, Figma, Jira/Linear, and shared analytics dashboards.",
   },
 ];
 
 export const INQUIRY_SERVICE_OPTIONS = [
-  "Web & SaaS Product",
-  "Mobile App (iOS / Android / Flutter)",
-  "Product UI/UX & Design System",
-  "AI Agents & Automation",
-  "Hire Dedicated Engineers",
-  "Legacy Modernization / Audit",
+  "Web Development",
+  "Software & Apps",
+  "SEO Services",
+  "Digital Marketing",
+  "UI/UX & Branding",
+  "E-commerce Solutions",
+  "AI & Automation",
+  "Cloud & IT Solutions",
 ];
 
 export const INQUIRY_BUDGET_OPTIONS = [
-  "$15k – $30k (MVP / Sprint)",
-  "$30k – $75k (Full Product)",
-  "$75k – $150k+ (Enterprise / Multi-Platform)",
-  "Monthly Dedicated Team ($4k+/mo)",
+  "Under $5k (Website / SEO / Marketing)",
+  "$5k – $15k (Startup MVP / Online Store)",
+  "$15k – $35k (Custom Software / App)",
+  "$35k+ (Enterprise / Multi-Platform)",
+  "Monthly Retainer (SEO, Growth & Support)",
 ];

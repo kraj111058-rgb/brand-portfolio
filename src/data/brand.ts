@@ -1,29 +1,36 @@
 export interface NavMenuItemData {
   title: string;
-  description: string;
+  description?: string;
   href: string;
   icon:
-    | "code"
-    | "smartphone"
-    | "palette"
-    | "bot"
-    | "users"
-    | "rocket"
-    | "layers"
-    | "briefcase";
+  | "code"
+  | "smartphone"
+  | "search"
+  | "megaphone"
+  | "palette"
+  | "bot"
+  | "cloud"
+  | "users"
+  | "rocket"
+  | "store"
+  | "shopping-bag"
+  | "building"
+  | "layers"
+  | "briefcase";
   tag?: string;
 }
 
 export interface NavMenuGroup {
   heading: string;
   items: NavMenuItemData[];
-  spotlightTitle: string;
-  spotlightDescription: string;
-  spotlightBadge: string;
-  spotlightCtaLabel: string;
-  spotlightTopic: string;
-  footerLabel: string;
-  footerHref: string;
+  columns?: 1 | 2;
+  spotlightTitle?: string;
+  spotlightDescription?: string;
+  spotlightBadge?: string;
+  spotlightCtaLabel?: string;
+  spotlightTopic?: string;
+  footerLabel?: string;
+  footerHref?: string;
 }
 
 export interface SocialLink {
@@ -34,18 +41,27 @@ export interface SocialLink {
 }
 
 export const BRAND_INFO = {
-  name: "Veloce Digital",
-  shortMark: "VD",
-  email: "hello@velocedigital.io",
+  name: "Nexvion Technologies",
+  shortName: "Nexvion",
+  shortMark: "N",
+  slogan: "Innovating Technology. Accelerating Growth.",
+  tagline: "Software Development & Digital Marketing",
+  email: "hello@nexviontechnologies.com",
   phone: "+1 (415) 890-4320",
   whatsappNumber: "14158904320",
-  whatsappMessage: "Hello Veloce Digital, I would like to discuss a project.",
+
+  whatsappMessage:
+    "Hello Nexvion Technologies, I would like to discuss a project.",
   rating: "4.9 / 5.0",
   reviewSource: "Clutch · 95+ Verified Client Reviews",
+  badgeLabel: "International Delivery",
+  badgeDetail: "Software, Web, SEO & Digital Growth Partner",
   offices: [
-    { city: "Surat", region: "Engineering HQ · Gujarat, India" },
-    { city: "Austin", region: "Product & Strategy · Texas, USA" },
-    { city: "London", region: "Enterprise Delivery · United Kingdom" },
+    { city: "Surat HQ", region: "Gujarat, India · Engineering & Digital Studio" },
+    {
+      city: "Global Remote",
+      region: "Collaborating across US, UK, Europe & APAC",
+    },
   ],
 };
 
@@ -91,11 +107,12 @@ export const HEADER_ANCHOR_LINKS = [
   { label: "Case Studies", href: "#work" },
   { label: "Tech Stack", href: "#tech-stack" },
   { label: "Process", href: "#process" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export const MOBILE_NAV_LINKS = [
   { label: "Services & Capabilities", href: "#services" },
+  { label: "Business Solutions", href: "#solutions" },
   { label: "Featured Case Studies", href: "#work" },
   { label: "Tech Stack", href: "#tech-stack" },
   { label: "Delivery Process", href: "#process" },
@@ -104,111 +121,106 @@ export const MOBILE_NAV_LINKS = [
 ];
 
 export const FOOTER_CAPABILITIES = [
-  { label: "Web & SaaS", href: "#services" },
-  { label: "Mobile Apps", href: "#services" },
-  { label: "Product UI/UX", href: "#services" },
-  { label: "AI & Automation", href: "#services" },
-  { label: "Cloud & DevOps", href: "#tech-stack" },
+  { label: "Web Development", href: "#services" },
+  { label: "Software & Apps", href: "#services" },
+  { label: "SEO & Digital Marketing", href: "#services" },
+  { label: "UI/UX & E-commerce", href: "#services" },
+  { label: "AI & Cloud Solutions", href: "#services" },
 ];
 
 export const FOOTER_ENGAGEMENT = [
+  { label: "Business Solutions", href: "#solutions" },
   { label: "Case Studies", href: "#work" },
+  { label: "Tech Stack", href: "#tech-stack" },
   { label: "Delivery Process", href: "#process" },
   { label: "FAQ", href: "#faq" },
 ];
 
 export const HERO_METRICS = [
-  { value: "1,250+", label: "Projects Delivered" },
-  { value: "85+", label: "Engineers & Designers" },
+  { value: "100+", label: "Projects Delivered" },
+  { value: "10+", label: "Engineers & Designers" },
   { value: "94%", label: "Client Retention Rate" },
   { value: "12+", label: "Years Industry Experience" },
 ];
 
 export const CLIENT_LOGOS = [
-  "Northstar Pay",
-  "Kinetix Cloud",
-  "MedCore Health",
-  "Orbit Logistics",
-  "FinLedger",
-  "Aura Commerce",
+  { mark: "F", name: "FinPulse" },
+  { mark: "A", name: "AuraCommerce" },
+  { mark: "N", name: "Nextwave Pay" },
+  { mark: "K", name: "Kinetix Cloud" },
+  { mark: "M", name: "MedSync Health" },
+  { mark: "S", name: "SmartLogistics" },
 ];
 
 export const SERVICES_MENU: NavMenuGroup = {
-  heading: "Core Engineering Services",
+  heading: "Core Digital Services",
+  columns: 2,
   items: [
     {
-      title: "Web & SaaS Engineering",
-      description: "Scalable React, TypeScript, and cloud-native web platforms.",
+      title: "Web Development",
       href: "#services",
       icon: "code",
-      tag: "Core",
     },
     {
-      title: "Mobile App Development",
-      description: "Native and cross-platform apps for iOS and Android.",
+      title: "Software & Apps",
       href: "#services",
       icon: "smartphone",
-      tag: "Popular",
     },
     {
-      title: "Product UI/UX & Design Systems",
-      description: "Research-backed UX, design systems, and interactive prototypes.",
+      title: "SEO Services",
+      href: "#services",
+      icon: "search",
+    },
+    {
+      title: "Digital Marketing",
+      href: "#services",
+      icon: "megaphone",
+    },
+    {
+      title: "UI/UX & Branding",
       href: "#services",
       icon: "palette",
     },
     {
-      title: "AI Agents & Automation",
-      description: "Custom AI copilots, smart search, and workflow automation.",
+      title: "E-commerce Solutions",
+      href: "#services",
+      icon: "shopping-bag",
+    },
+    {
+      title: "AI & Automation",
       href: "#services",
       icon: "bot",
-      tag: "New",
+    },
+    {
+      title: "Cloud & IT Solutions",
+      href: "#services",
+      icon: "cloud",
     },
   ],
-  spotlightBadge: "Complimentary Discovery",
-  spotlightTitle: "Project Roadmap & Estimate",
-  spotlightDescription:
-    "Share your goals to receive a tailored architecture plan, timeline, and budget estimate within 24 hours.",
-  spotlightCtaLabel: "Start a Project",
-  spotlightTopic: "Web & SaaS Product",
-  footerLabel: "View all services",
-  footerHref: "#services",
 };
 
 export const SOLUTIONS_MENU: NavMenuGroup = {
-  heading: "Delivery & Hiring Models",
+  heading: "Business Solutions",
   items: [
     {
-      title: "Dedicated Product Squads",
-      description: "Cross-functional product, design, and engineering teams.",
-      href: "#contact",
-      icon: "layers",
-      tag: "Scale",
-    },
-    {
-      title: "Hire Dedicated Engineers",
-      description: "Senior React, Flutter, Node.js, Python, and AI specialists.",
-      href: "#contact",
-      icon: "users",
-    },
-    {
-      title: "Fixed-Scope MVP Launch",
-      description: "Take your product from concept to launch in 6–10 weeks.",
-      href: "#process",
+      title: "Solutions for Startups",
+      href: "#solutions",
       icon: "rocket",
     },
     {
-      title: "Featured Case Studies",
-      description: "Explore real-world architecture and measurable client ROI.",
-      href: "#work",
-      icon: "briefcase",
+      title: "Solutions for Small Businesses",
+      href: "#solutions",
+      icon: "store",
+    },
+    {
+      title: "Solutions for E-commerce Businesses",
+      href: "#solutions",
+      icon: "shopping-bag",
+    },
+    {
+      title: "Enterprise Solutions",
+      href: "#solutions",
+      icon: "building",
     },
   ],
-  spotlightBadge: "48-Hour Matching",
-  spotlightTitle: "Need Senior Engineers Fast?",
-  spotlightDescription:
-    "Integrate vetted full-stack, mobile, or QA specialists directly into your existing workflow.",
-  spotlightCtaLabel: "Hire Developers",
-  spotlightTopic: "Hire Dedicated Engineers",
-  footerLabel: "View delivery process",
-  footerHref: "#process",
 };

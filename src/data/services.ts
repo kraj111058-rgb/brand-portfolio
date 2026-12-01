@@ -6,8 +6,22 @@ export interface ServiceItem {
   deliverables: string[];
   stack: string[];
   inquiryTopic: string;
+  badgeLabel?: string;
   featured?: boolean;
   accent: "indigo" | "teal" | "violet" | "amber" | "sky" | "rose";
+}
+
+export interface BusinessSolution {
+  id: "startups" | "small-businesses" | "ecommerce" | "enterprise";
+  number: string;
+  stageBadge: string;
+  title: string;
+  summary: string;
+  description: string;
+  capabilities: string[];
+  ctaLabel: string;
+  inquiryTopic: string;
+  surface?: "light" | "navy";
 }
 
 export interface TechCategory {
@@ -38,96 +52,212 @@ export interface ProcessStep {
 
 export const SERVICES: ServiceItem[] = [
   {
-    id: "web-saas",
-    title: "Web & SaaS Product Engineering",
-    tagline: "Multi-tenant architectures built for speed and reliability",
+    id: "web-development",
+    title: "Web Development",
+    tagline: "Fast, conversion-focused websites and custom web applications",
     description:
-      "From high-converting web platforms to complex multi-tenant SaaS applications, we build fast, modular frontends and resilient APIs designed to scale effortlessly.",
+      "We build responsive corporate websites, high-converting landing pages, and custom full-stack web platforms engineered for speed, accessibility, and search visibility.",
     deliverables: [
-      "Custom SaaS Portals",
-      "Headless Commerce",
-      "APIs & Microservices",
+      "Custom Web Platforms",
+      "High-Speed Frontend Architecture",
+      "CMS & API Integrations",
     ],
-    stack: ["React", "TypeScript", "Next.js", "Node.js", "PostgreSQL"],
-    inquiryTopic: "Web & SaaS Product",
+    stack: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
+    inquiryTopic: "Web Development",
+    badgeLabel: "Flagship Practice",
     featured: true,
     accent: "indigo",
   },
   {
-    id: "mobile-apps",
-    title: "Native & Cross-Platform Mobile Apps",
-    tagline: "Fluid mobile experiences for iOS and Android",
+    id: "software-apps",
+    title: "Software & Apps",
+    tagline: "Custom software systems and cross-platform mobile applications",
     description:
-      "We build consumer apps, marketplaces, and fintech wallets featuring smooth animations, offline support, biometric security, and reliable app store release pipelines.",
+      "End-to-end engineering for custom SaaS products, business portals, and iOS & Android apps with clean architecture and scalable APIs.",
     deliverables: [
-      "Flutter & React Native",
-      "Native Swift & Kotlin",
-      "App Store Release Ops",
+      "SaaS & Enterprise Software",
+      "iOS & Android Mobile Apps",
+      "Scalable REST & GraphQL APIs",
     ],
-    stack: ["Flutter", "React Native", "Swift", "Kotlin"],
-    inquiryTopic: "Mobile App (iOS / Android / Flutter)",
+    stack: ["Flutter", "React Native", "Node.js", "Python"],
+    inquiryTopic: "Software & Apps",
+    badgeLabel: "Core Practice",
     featured: true,
     accent: "teal",
   },
   {
-    id: "ui-ux",
-    title: "Product UI/UX & Design Systems",
-    tagline: "Intuitive interfaces designed for clarity and conversion",
+    id: "seo-services",
+    title: "SEO Services",
+    tagline: "Sustainable organic rankings and high-intent traffic growth",
     description:
-      "User research, streamlined customer journeys, interactive prototypes, and reusable design systems that keep your product consistent as it grows.",
+      "Data-backed technical SEO, keyword architecture, Core Web Vitals optimization, and local or global search strategies that drive qualified leads.",
     deliverables: [
-      "UX Audits & User Flows",
-      "Reusable Design Systems",
-      "Interactive Prototypes",
+      "Technical & Core Web Vitals SEO",
+      "Local & International Search",
+      "Product & Content Optimization",
     ],
-    stack: ["Figma", "Design Systems", "Tailwind CSS", "WCAG AA"],
-    inquiryTopic: "Product UI/UX & Design System",
+    stack: ["SEO", "GA4", "Search Console", "Schema"],
+    inquiryTopic: "SEO Services",
+    badgeLabel: "Organic Growth",
     accent: "violet",
   },
   {
-    id: "ai-automation",
-    title: "AI Agents & Workflow Automation",
-    tagline: "Practical AI embedded into everyday operations",
+    id: "digital-marketing",
+    title: "Digital Marketing",
+    tagline: "Performance campaigns engineered for qualified pipeline and ROI",
     description:
-      "Production AI assistants, intelligent document processing, semantic search, and automated workflows backed by strong security and human oversight.",
+      "Full-funnel paid search and social campaigns, social media growth, conversion optimization, and lead generation tied to measurable ROI.",
     deliverables: [
-      "Custom AI Copilots",
-      "Intelligent Knowledge Search",
-      "Workflow Automation",
+      "Paid Search & Social Ads",
+      "Social Media Management",
+      "Conversion & Lead Funnels",
     ],
-    stack: ["Python", "OpenAI / Gemini", "pgvector", "LangGraph"],
-    inquiryTopic: "AI Agents & Automation",
+    stack: ["Google Ads", "Meta Ads", "GA4", "n8n"],
+    inquiryTopic: "Digital Marketing",
+    badgeLabel: "Growth Engine",
     accent: "amber",
   },
   {
-    id: "cloud-erp",
-    title: "Enterprise Cloud, ERP & FinTech",
-    tagline: "Compliant infrastructure and legacy modernization",
+    id: "ui-ux-branding",
+    title: "UI/UX & Branding",
+    tagline: "Cohesive brand identities and intuitive digital product interfaces",
     description:
-      "Modernize legacy software into observable cloud platforms featuring automated deployments, role-based access control, and SOC 2 and HIPAA-aligned security.",
+      "Cohesive brand systems, user journey research, interactive prototypes, and reusable component libraries that delight users from day one.",
     deliverables: [
-      "ERP & CRM Platforms",
-      "AWS & GCP DevOps",
-      "Payment Integrations",
+      "Brand Identity & Guidelines",
+      "UX Flows & Wireframes",
+      "Figma Design Systems",
     ],
-    stack: ["AWS", "Docker", "Kubernetes", "Terraform"],
-    inquiryTopic: "Web & SaaS Product",
+    stack: ["Figma", "Tailwind CSS", "React", "Vite"],
+    inquiryTopic: "UI/UX & Branding",
+    badgeLabel: "Design Craft",
+    accent: "violet",
+  },
+  {
+    id: "ecommerce-solutions",
+    title: "E-commerce Solutions",
+    tagline: "High-converting online stores built to scale catalog and order volume",
+    description:
+      "High-converting online storefronts with seamless multi-currency checkouts, product SEO, payment gateways, and automated order flows.",
+    deliverables: [
+      "Custom Online Storefronts",
+      "Checkout & Payment Setup",
+      "Product SEO & Catalog Ops",
+    ],
+    stack: ["Shopify", "Stripe", "Next.js", "SEO"],
+    inquiryTopic: "E-commerce Solutions",
+    badgeLabel: "Digital Commerce",
     accent: "sky",
   },
   {
-    id: "dedicated-qa",
-    title: "QA Automation & Dedicated Squads",
-    tagline: "Ship faster without compromising product quality",
+    id: "ai-automation",
+    title: "AI & Automation",
+    tagline: "Practical AI workflows that eliminate repetitive operational bottlenecks",
     description:
-      "Dedicated QA automation engineers and full-stack developers who work seamlessly alongside your team in Slack, Jira, and GitHub.",
+      "Custom AI assistants, semantic knowledge search, automated support workflows, and smart CRM integrations built for real operations.",
     deliverables: [
-      "End-to-End & Load Testing",
-      "48-Hour Onboarding",
-      "Flexible Monthly Scaling",
+      "Custom AI Copilots",
+      "Marketing & Ops Automation",
+      "Document & Knowledge Search",
     ],
-    stack: ["Playwright", "Vitest", "CI/CD", "Sentry"],
-    inquiryTopic: "Hire Dedicated Engineers",
+    stack: ["OpenAI", "Gemini API", "Python", "LangGraph"],
+    inquiryTopic: "AI & Automation",
+    badgeLabel: "Intelligent Ops",
+    accent: "amber",
+  },
+  {
+    id: "cloud-it-solutions",
+    title: "Cloud & IT Solutions",
+    tagline: "Resilient cloud architecture, DevOps automation, and system integration",
+    description:
+      "Scalable cloud infrastructure, CI/CD deployment pipelines, ERP & CRM integrations, and ongoing security hardening for reliable uptime.",
+    deliverables: [
+      "AWS & GCP Infrastructure",
+      "ERP, CRM & API Integration",
+      "24/7 Monitoring & DevOps",
+    ],
+    stack: ["AWS", "GCP", "Docker", "Kubernetes"],
+    inquiryTopic: "Cloud & IT Solutions",
+    badgeLabel: "Cloud & Infra",
     accent: "rose",
+  },
+];
+
+export const BUSINESS_SOLUTIONS: BusinessSolution[] = [
+  {
+    id: "startups",
+    number: "01",
+    stageBadge: "Launch Ready",
+    title: "Solutions for Startups",
+    summary:
+      "Website development, branding, MVP development, and digital marketing.",
+    description:
+      "Move from concept to market validation quickly with an investor-ready brand, fast MVP release, and early traction campaigns.",
+    capabilities: [
+      "Website Development",
+      "Branding & Visual Identity",
+      "MVP Development",
+      "Digital Marketing",
+    ],
+    ctaLabel: "Launch Startup Roadmap",
+    inquiryTopic: "Software & Apps",
+    surface: "light",
+  },
+  {
+    id: "small-businesses",
+    number: "02",
+    stageBadge: "Local & Regional Growth",
+    title: "Solutions for Small Businesses",
+    summary: "Business websites, local SEO, social media, and lead generation.",
+    description:
+      "Build credibility online, rank higher in local search results, stay consistent across social channels, and turn visitors into booked inquiries.",
+    capabilities: [
+      "Business Websites",
+      "Local SEO",
+      "Social Media Marketing",
+      "Lead Generation",
+    ],
+    ctaLabel: "Grow Local Presence",
+    inquiryTopic: "SEO Services",
+    surface: "light",
+  },
+  {
+    id: "ecommerce",
+    number: "03",
+    stageBadge: "Conversion Focused",
+    title: "Solutions for E-commerce Businesses",
+    summary:
+      "Online stores, product SEO, paid advertising, and automation.",
+    description:
+      "Increase store conversions and repeat orders with fast shopping experiences, search-optimized product catalogs, targeted ads, and automated fulfillment workflows.",
+    capabilities: [
+      "Online Stores",
+      "Product SEO",
+      "Paid Advertising",
+      "Store & Marketing Automation",
+    ],
+    ctaLabel: "Scale Online Store",
+    inquiryTopic: "E-commerce Solutions",
+    surface: "light",
+  },
+  {
+    id: "enterprise",
+    number: "04",
+    stageBadge: "Enterprise Scale",
+    title: "Enterprise Solutions",
+    summary:
+      "Custom software, ERP, CRM, cloud infrastructure, and system integration.",
+    description:
+      "Unify disconnected departments with bespoke enterprise applications, ERP and CRM modernization, multi-region cloud architecture, and seamless API orchestration.",
+    capabilities: [
+      "Custom Software Engineering",
+      "ERP & CRM Systems",
+      "Cloud Infrastructure",
+      "Enterprise System Integration",
+    ],
+    ctaLabel: "Discuss Enterprise Architecture",
+    inquiryTopic: "Cloud & IT Solutions",
+    surface: "navy",
   },
 ];
 
@@ -205,44 +335,6 @@ export const TECH_CATEGORIES: TechCategory[] = [
         name: "Kafka",
         role: "Event Streaming",
         note: "Real-time telemetry ingestion and fault-tolerant async messaging.",
-      },
-    ],
-  },
-  {
-    id: "mobile",
-    label: "Mobile",
-    description:
-      "Native performance and fluid cross-platform engineering for iOS and Android devices.",
-    items: [
-      {
-        name: "Flutter",
-        role: "Cross-Platform",
-        note: "Smooth 60–120fps native-compiled UI from a unified codebase.",
-      },
-      {
-        name: "React Native",
-        role: "Cross-Platform JS",
-        note: "Shared TypeScript business logic across mobile and web products.",
-      },
-      {
-        name: "Swift",
-        role: "Native iOS",
-        note: "Native iOS interfaces with biometric auth and platform integrations.",
-      },
-      {
-        name: "Kotlin",
-        role: "Native Android",
-        note: "Modern Android UI, background sync, and hardware capabilities.",
-      },
-      {
-        name: "Fastlane",
-        role: "Release Ops",
-        note: "Automated signing, test verification, and store submission pipelines.",
-      },
-      {
-        name: "Bitrise",
-        role: "Mobile CI/CD",
-        note: "Continuous mobile build testing and distribution workflows.",
       },
     ],
   },
@@ -360,6 +452,39 @@ export const TECH_CATEGORIES: TechCategory[] = [
       },
     ],
   },
+  {
+    id: "digital-marketing",
+    label: "Digital Marketing",
+    description:
+      "Data-driven paid acquisition, search visibility, funnel telemetry, and competitive keyword intelligence built for measurable ROI.",
+    items: [
+      {
+        name: "Meta Ads",
+        role: "Paid Social",
+        note: "Full-funnel conversion campaigns, lookalike audiences, and creative testing across Instagram and Facebook.",
+      },
+      {
+        name: "Google Ads",
+        role: "Paid Search & PPC",
+        note: "High-intent search, Performance Max, and retargeting campaigns optimized for qualified pipeline.",
+      },
+      {
+        name: "Google Search Console",
+        role: "Search Indexing",
+        note: "Technical crawl diagnostics, Core Web Vitals tracking, and organic keyword indexing visibility.",
+      },
+      {
+        name: "Analytics GA4",
+        role: "Funnel Analytics",
+        note: "Event-based conversion tracking, multi-channel attribution, and user journey insights.",
+      },
+      {
+        name: "SEMRush",
+        role: "SEO Intelligence",
+        note: "Competitor gap research, backlink audits, keyword clustering, and SERP rank monitoring.",
+      },
+    ],
+  },
 ];
 
 export const ENGAGEMENT_MODELS: EngagementModel[] = [
@@ -376,7 +501,7 @@ export const ENGAGEMENT_MODELS: EngagementModel[] = [
       "Direct collaboration in Slack, Linear, Jira, and GitHub",
     ],
     ctaLabel: "Build Your Squad",
-    inquiryTopic: "Web & SaaS Product",
+    inquiryTopic: "Software & Apps",
   },
   {
     id: "mvp",
@@ -391,7 +516,7 @@ export const ENGAGEMENT_MODELS: EngagementModel[] = [
       "Production cloud deployment and 30-day post-launch warranty",
     ],
     ctaLabel: "Estimate Your MVP",
-    inquiryTopic: "Web & SaaS Product",
+    inquiryTopic: "Web Development",
   },
   {
     id: "hire",
@@ -406,41 +531,41 @@ export const ENGAGEMENT_MODELS: EngagementModel[] = [
       "Flexible monthly scaling with no long-term lock-in",
     ],
     ctaLabel: "Request Talent Profiles",
-    inquiryTopic: "Hire Dedicated Engineers",
+    inquiryTopic: "Software & Apps",
   },
 ];
 
 export const PROCESS_STEPS: ProcessStep[] = [
   {
     step: "01",
-    title: "Discovery & Technical Scope",
-    duration: "Strategy",
+    title: "Understanding Your Requirements",
+    duration: "Discovery",
     description:
-      "Understand business requirements, define project scope, identify challenges, and establish a technical roadmap.",
-    artifact: "Product Spec & Technical Roadmap",
+      "We learn about your business, project goals, target audience, and specific requirements to define the right solution.",
+    artifact: "Project Scope & Requirements",
   },
   {
     step: "02",
-    title: "UX Design & Architecture",
-    duration: "Blueprint",
+    title: "Defining the Right Approach",
+    duration: "Planning & Design",
     description:
-      "Create user-focused experiences, design system foundations, and scalable technical architecture.",
-    artifact: "Design System & Architecture Plan",
+      "We plan the project structure, define the technical approach, and create user-focused designs before development begins.",
+    artifact: "Project Plan & UI/UX Designs",
   },
   {
     step: "03",
-    title: "Agile Engineering Sprints",
-    duration: "Execution",
+    title: "Building and Refining Your Solution",
+    duration: "Development & Testing",
     description:
-      "Build through structured development cycles, code reviews, continuous testing, and regular progress updates.",
-    artifact: "Reviewed Builds & Staging Updates",
+      "Our team develops your solution, integrates the required functionality, and performs thorough testing to ensure quality and reliability.",
+    artifact: "Developed & Tested Product",
   },
   {
     step: "04",
-    title: "Launch, Monitoring & Scale",
-    duration: "Evolution",
+    title: "Delivering and Moving Forward",
+    duration: "Launch & Support",
     description:
-      "Deploy the product, monitor performance, resolve issues, and support future improvements.",
-    artifact: "Production Release & Ongoing Support",
+      "We deploy the final solution, monitor its performance, and provide ongoing support and improvements as your business evolves.",
+    artifact: "Live Product & Ongoing Support",
   },
 ];

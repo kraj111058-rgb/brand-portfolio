@@ -7,9 +7,9 @@ import { SectionHeading } from "@/components/shared/SectionHeading";
 import { EASE_CURVE, VIEWPORT_CONFIG } from "@/lib/motion";
 
 const CONTACT_HIGHLIGHTS = [
-  "24-hour response from a senior solution architect",
-  "100% source code and IP ownership from day one",
-  "No-obligation discovery call with transparent pricing",
+  "Personalized project consultation",
+  "Clear scope and development approach",
+  "Transparent communication and pricing",
 ] as const;
 
 export function ContactSection() {
@@ -47,9 +47,9 @@ export function ContactSection() {
             <div className="relative z-10 space-y-6">
               <SectionHeading
                 surface="navy"
-                badge="Start Your Build"
-                title="Ready to build your next product with confidence?"
-                description="Share what you are building. Within 24 business hours, you will receive an architecture overview, recommended team structure, and realistic timeline."
+                badge="START YOUR PROJECT"
+                title="Ready to Build Your Next Product with Confidence?"
+                description="Tell us about your project, business goals, and challenges. Our team will review your requirements and get back to you with the right approach to move your project forward."
               />
 
               <ul className="space-y-3 pt-1 text-sm">
@@ -76,8 +76,7 @@ export function ContactSection() {
                   className="mt-0.5 size-4 shrink-0 text-violet-300"
                 />
                 <span>
-                  Engineering and strategy hubs in Surat, Austin, and London
-                  serving US, UK, European, and APAC time zones.
+                  Headquartered in Surat, India — Working with businesses worldwide.
                 </span>
               </div>
             </div>

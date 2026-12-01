@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 
 import { AppShellContext, type Theme } from "@/context/useAppShell";
 
-const STORAGE_KEY = "veloce-theme";
+const STORAGE_KEY = "nexvion-theme";
 
 function getInitialTheme(): Theme {
   if (typeof window === "undefined") return "light";
@@ -17,7 +17,7 @@ export function AppShellProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
   const [inquiryOpen, setInquiryOpen] = useState(false);
   const [selectedServiceInterest, setSelectedServiceInterest] = useState(
-    "Web & SaaS Product"
+    "Web Development"
   );
 
   useEffect(() => {

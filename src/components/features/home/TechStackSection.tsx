@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Rocket } from "lucide-react";
 
@@ -8,13 +8,14 @@ import { TECH_CATEGORIES } from "@/data/services";
 import { EASE_CURVE, SPRINGS } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-function OfficialTechLogo({
+export function OfficialTechLogo({
   name,
   className,
 }: {
   name: string;
   className?: string;
 }) {
+  const uid = useId();
   switch (name) {
     case "React":
       return (
@@ -94,14 +95,14 @@ function OfficialTechLogo({
       return (
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
           <defs>
-            <linearGradient id="ts-vite-bg" x1="0" y1="0" x2="1" y2="1">
+            <linearGradient id={`ts-vite-bg-${uid}`} x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#41D1FF" />
               <stop offset="100%" stopColor="#BD34FE" />
             </linearGradient>
           </defs>
           <path
             d="M20.5 5.4 12.4 20a.45.45 0 0 1-.8 0L3.5 5.4a.45.45 0 0 1 .48-.66l8.02 1.44a.45.45 0 0 0 .16 0l7.86-1.44a.45.45 0 0 1 .48.66Z"
-            fill="url(#ts-vite-bg)"
+            fill={`url(#ts-vite-bg-${uid})`}
           />
           <path
             d="M14.8 4.2 10 11.4h2.8l-1 4.6 4.2-6.6h-2.9l1.7-5.2Z"
@@ -285,13 +286,13 @@ function OfficialTechLogo({
       return (
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
           <defs>
-            <linearGradient id="ts-kotlin-grad" x1="0" y1="1" x2="1" y2="0">
+            <linearGradient id={`ts-kotlin-grad-${uid}`} x1="0" y1="1" x2="1" y2="0">
               <stop offset="0%" stopColor="#0095D5" />
               <stop offset="50%" stopColor="#7F52FF" />
               <stop offset="100%" stopColor="#E44857" />
             </linearGradient>
           </defs>
-          <path d="M4 4h16l-8 8 8 8H4V4Z" fill="url(#ts-kotlin-grad)" />
+          <path d="M4 4h16l-8 8 8 8H4V4Z" fill={`url(#ts-kotlin-grad-${uid})`} />
         </svg>
       );
 
@@ -478,14 +479,14 @@ function OfficialTechLogo({
       return (
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
           <defs>
-            <linearGradient id="ts-gemini-grad" x1="0" y1="0" x2="1" y2="1">
+            <linearGradient id={`ts-gemini-grad-${uid}`} x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#2563EB" />
               <stop offset="100%" stopColor="#7C3AED" />
             </linearGradient>
           </defs>
           <path
             d="M12 2.8c.9 5.2 4 8.3 9.2 9.2-5.2.9-8.3 4-9.2 9.2-.9-5.2-4-8.3-9.2-9.2 5.2-.9 8.3-4 9.2-9.2Z"
-            fill="url(#ts-gemini-grad)"
+            fill={`url(#ts-gemini-grad-${uid})`}
           />
         </svg>
       );
@@ -513,6 +514,128 @@ function OfficialTechLogo({
             d="M8.5 10.8 15.5 7.7M8.5 13.2l7 3.1M17.8 9v6"
             stroke="currentColor"
             strokeWidth="1.5"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
+
+    case "Google Ads":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
+          <path
+            d="M4.2 18.2 10.6 6.2a2.1 2.1 0 1 1 3.7 2L7.9 20.2a2.1 2.1 0 0 1-3.7-2Z"
+            fill="#FBBC05"
+          />
+          <path
+            d="M19.8 18.2 13.4 6.2a2.1 2.1 0 1 0-3.7 2l6.4 12a2.1 2.1 0 1 0 3.7-2Z"
+            fill="#4285F4"
+          />
+          <circle cx="6.2" cy="18.9" r="2.2" fill="#34A853" />
+        </svg>
+      );
+
+    case "Meta Ads":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
+          <defs>
+            <linearGradient id={`ts-meta-grad-${uid}`} x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#0081FB" />
+              <stop offset="100%" stopColor="#0064E0" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M4.2 14.2c0-2.9 1.6-5.2 3.7-5.2 1.8 0 3 1.7 4.1 3.5 1.1-1.8 2.3-3.5 4.1-3.5 2.1 0 3.7 2.3 3.7 5.2 0 2.5-1.4 3.8-3 3.8-1.5 0-2.7-1.2-4.8-4.5-2.1 3.3-3.3 4.5-4.8 4.5-1.6 0-3-1.3-3-3.8Z"
+            stroke={`url(#ts-meta-grad-${uid})`}
+            strokeWidth="2.1"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+
+    case "GA4":
+    case "Analytics GA4":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
+          <rect x="15.2" y="4.2" width="3.8" height="15.6" rx="1.9" fill="#F9AB00" />
+          <rect x="10.1" y="9.8" width="3.8" height="10" rx="1.9" fill="#E37400" />
+          <circle cx="6.9" cy="17.9" r="2" fill="#E37400" />
+        </svg>
+      );
+
+    case "Search Console":
+    case "Google Search Console":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
+          <rect
+            x="3.5"
+            y="4.5"
+            width="16"
+            height="13"
+            rx="2.6"
+            fill="#4285F4"
+            fillOpacity="0.12"
+            stroke="#4285F4"
+            strokeWidth="1.6"
+          />
+          <path d="M3.5 8.3h16" stroke="#4285F4" strokeWidth="1.4" />
+          <path d="M7.4 14.6v-2" stroke="#EA4335" strokeWidth="1.9" strokeLinecap="round" />
+          <path d="M10.4 14.6v-3.5" stroke="#FBBC05" strokeWidth="1.9" strokeLinecap="round" />
+          <path d="M13.4 14.6v-2.8" stroke="#34A853" strokeWidth="1.9" strokeLinecap="round" />
+          <circle
+            cx="17.2"
+            cy="16.8"
+            r="3"
+            fill="#FFFFFF"
+            className="fill-card"
+            stroke="#1A73E8"
+            strokeWidth="1.6"
+          />
+          <path d="m19.4 19 2.1 2.1" stroke="#1A73E8" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      );
+
+    case "SEMRush":
+    case "SEMrush":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
+          <path
+            d="M3.2 10.6c2.6-2.5 5.9-3.6 9.3-3.1 2.8.4 5 1.8 6.5 3.8.5.7.5 1.7 0 2.4-1.5 2-3.7 3.4-6.5 3.8-3.4.5-6.7-.6-9.3-3.1 1.8.4 3.4-.2 4.3-1.4-1.1 0-2-.5-2.6-1.3.9 0 1.7-.3 2.2-.9-.9-.2-2.2-.2-3.9-.2Z"
+            fill="#FF642D"
+            fillOpacity="0.2"
+          />
+          <path
+            d="M4.2 9.4c2.1.4 3.8.2 5-.4M3.5 12.2c2.2.3 4 .1 5.3-.5M4.8 14.9c2 .2 3.5 0 4.6-.5"
+            stroke="#FF642D"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+          <circle cx="15.5" cy="12" r="5" fill="#FF642D" />
+          <circle cx="15.5" cy="12" r="2.2" fill="#FFFFFF" />
+        </svg>
+      );
+
+    case "Schema":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
+          <path
+            d="M8.2 7.2 4.5 12l3.7 4.8M15.8 7.2l3.7 4.8-3.7 4.8M13.2 6.5l-2.4 11"
+            stroke="#7C3AED"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+
+    case "SEO":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
+          <circle cx="10.5" cy="10.5" r="5.5" stroke="#2563EB" strokeWidth="1.9" />
+          <path d="m14.8 14.8 4.5 4.5" stroke="#2563EB" strokeWidth="2" strokeLinecap="round" />
+          <path
+            d="M8.5 12v-2M10.5 12V8.8M12.5 12v-3.8"
+            stroke="#10B981"
+            strokeWidth="1.7"
             strokeLinecap="round"
           />
         </svg>
@@ -580,8 +703,7 @@ export function TechStackSection() {
           </h2>
 
           <p className="mx-auto mt-4 max-w-[54ch] text-sm leading-relaxed text-muted-foreground sm:text-base">
-            We choose reliable, modern technologies across every layer so
-            products launch cleanly, run fast, and stay effortless to maintain.
+            We use proven, modern technologies across every layer to build secure, scalable, high-performing digital products that are reliable and easy to maintain.
           </p>
         </Reveal>
 
@@ -593,7 +715,7 @@ export function TechStackSection() {
           }}
           className="mt-10 gap-8 sm:mt-12"
         >
-          <TabsList className="mx-auto flex h-auto w-full max-w-3xl flex-wrap items-center justify-center gap-x-1 gap-y-1 rounded-none border-x-0 border-t-0 border-b border-border/80 bg-transparent p-0 sm:gap-x-5">
+          <TabsList className="mx-auto flex h-auto w-full max-w-4xl flex-wrap items-center justify-center gap-x-1 gap-y-1 rounded-none border-x-0 border-t-0 border-b border-border/80 bg-transparent p-0 sm:gap-x-5">
             {TECH_CATEGORIES.map((category) => {
               const isActive = activeTech === category.id;
               return (
@@ -633,7 +755,14 @@ export function TechStackSection() {
                 }}
                 className="mx-auto max-w-6xl"
               >
-                <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6 lg:gap-5">
+                <div
+                  className={cn(
+                    "grid grid-cols-2 gap-3.5 sm:grid-cols-3 sm:gap-4 lg:gap-5",
+                    activeCategory.items.length === 5
+                      ? "lg:grid-cols-5"
+                      : "lg:grid-cols-6"
+                  )}
+                >
                   {activeCategory.items.map((tech, idx) => (
                     <motion.div
                       key={`${activeCategory.id}-${tech.name}`}

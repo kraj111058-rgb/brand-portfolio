@@ -1,4 +1,3 @@
-import { useEffect, useRef } from "react";
 import {
   animate,
   motion,
@@ -9,6 +8,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { ArrowRight, Star } from "lucide-react";
+import { useEffect, useRef } from "react";
 
 import { HeroSnapshotCard } from "@/components/features/home/HeroSnapshotCard";
 import { MagneticWrap, Reveal } from "@/components/shared/MotionPrimitives";
@@ -85,6 +85,19 @@ function TrustMetricCounter({ value, className }: TrustMetricCounterProps) {
   );
 }
 
+function ClientLogoBadge({ mark, name }: { mark: string; name: string }) {
+  return (
+    <div className="group inline-flex shrink-0 items-center gap-2.5 text-slate-600 transition-colors duration-200 hover:text-foreground dark:text-slate-300 dark:hover:text-white">
+      <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-[7px] bg-slate-700 text-[11px] font-bold tracking-tight text-white shadow-2xs transition-colors duration-200 group-hover:bg-brand-blue dark:border dark:border-white/10 dark:bg-slate-800 dark:group-hover:border-brand-blue dark:group-hover:bg-brand-blue">
+        {mark}
+      </span>
+      <span className="whitespace-nowrap text-sm font-bold tracking-tight">
+        {name}
+      </span>
+    </div>
+  );
+}
+
 function ClientLogoMarquee() {
   const prefersReducedMotion = useReducedMotion();
   const isPausedRef = useRef(false);
@@ -94,7 +107,7 @@ function ClientLogoMarquee() {
   useAnimationFrame((_, delta) => {
     if (prefersReducedMotion || isPausedRef.current) return;
     const clampedDelta = Math.min(delta, 100);
-    const speedPerMs = 50 / 26000;
+    const speedPerMs = 50 / 28000;
     let next = xPercent.get() - clampedDelta * speedPerMs;
     if (next <= -50) {
       next += 50;
@@ -104,14 +117,9 @@ function ClientLogoMarquee() {
 
   if (prefersReducedMotion) {
     return (
-      <div className="flex flex-wrap items-center gap-x-8 gap-y-2">
-        {CLIENT_LOGOS.map((logo) => (
-          <span
-            key={logo}
-            className="text-xs font-bold tracking-tight text-muted-foreground/80 sm:text-sm"
-          >
-            {logo}
-          </span>
+      <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 sm:gap-x-10">
+        {CLIENT_LOGOS.map((client) => (
+          <ClientLogoBadge key={client.name} mark={client.mark} name={client.name} />
         ))}
       </div>
     );
@@ -131,23 +139,18 @@ function ClientLogoMarquee() {
       onBlur={() => {
         isPausedRef.current = false;
       }}
-      className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] sm:max-w-xl lg:max-w-3xl"
+      className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
     >
       <motion.div
         style={{ x }}
-        className="flex w-max items-center gap-10 whitespace-nowrap py-1 will-change-transform"
+        className="flex w-max items-center gap-10 whitespace-nowrap py-1 pr-10 will-change-transform sm:gap-14 sm:pr-14"
       >
-        {[...CLIENT_LOGOS, ...CLIENT_LOGOS].map((logo, index) => (
-          <span
-            key={`${logo}-${index}`}
-            className="inline-flex items-center gap-2.5 text-xs font-bold tracking-tight text-muted-foreground/75 transition-colors hover:text-foreground sm:text-sm"
-          >
-            <span
-              aria-hidden="true"
-              className="size-1.5 rounded-full bg-brand-blue/40"
-            />
-            <span>{logo}</span>
-          </span>
+        {[...CLIENT_LOGOS, ...CLIENT_LOGOS].map((client, index) => (
+          <ClientLogoBadge
+            key={`${client.name}-${index}`}
+            mark={client.mark}
+            name={client.name}
+          />
         ))}
       </motion.div>
     </div>
@@ -171,9 +174,9 @@ export function HeroSection() {
       />
 
       <div className="mx-auto max-w-7xl px-4 pt-10 pb-14 sm:px-6 sm:pt-14 sm:pb-16 md:pl-14 md:pr-8 lg:pl-16 lg:pr-10 lg:pt-20 lg:pb-20 min-[1400px]:px-8">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8 xl:gap-14">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10 xl:gap-12">
           {/* Left Editorial Column */}
-          <div className="flex min-w-0 flex-col items-start text-left lg:col-span-7">
+          <div className="flex min-w-0 flex-col items-start text-left lg:col-span-6">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -192,16 +195,16 @@ export function HeroSection() {
               </span>
             </motion.div>
 
-            <h1 className="text-[1.9rem] font-extrabold leading-[1.15] tracking-[-0.035em] text-foreground sm:text-[2.25rem] sm:leading-[1.1] xl:text-[2.7rem] xl:leading-[1.09] 2xl:text-[3.05rem] 2xl:leading-[1.07]">
+            <h1 className="text-[1.9rem] font-extrabold leading-[1.15] tracking-[-0.035em] text-foreground sm:text-[2.25rem] sm:leading-[1.1] lg:text-[2.35rem] xl:text-[2.7rem] xl:leading-[1.09] 2xl:text-[3.05rem] 2xl:leading-[1.07]">
               <motion.span
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.06, ease: EASE_CURVE }}
                 className="inline sm:block"
               >
-                We engineer{" "}
+                Innovating{" "}
                 <span className="bg-gradient-to-r from-brand-blue via-blue-500 to-brand-violet bg-clip-text text-transparent sm:whitespace-nowrap">
-                  scalable software
+                  scalable software,
                 </span>{" "}
               </motion.span>
               <motion.span
@@ -210,7 +213,7 @@ export function HeroSection() {
                 transition={{ duration: 0.5, delay: 0.14, ease: EASE_CURVE }}
                 className="inline sm:block"
               >
-                &amp; digital products that drive{" "}
+                web solutions &amp; SEO{" "}
               </motion.span>
               <motion.span
                 initial={{ opacity: 0, y: 16 }}
@@ -218,7 +221,7 @@ export function HeroSection() {
                 transition={{ duration: 0.5, delay: 0.22, ease: EASE_CURVE }}
                 className="inline sm:block"
               >
-                measurable growth.
+                accelerating growth.
               </motion.span>
             </h1>
 
@@ -228,9 +231,9 @@ export function HeroSection() {
               transition={{ duration: 0.5, delay: 0.28, ease: EASE_CURVE }}
               className="mt-5 max-w-[54ch] text-sm leading-relaxed text-muted-foreground sm:text-base lg:text-[17px]"
             >
-              From custom SaaS platforms and high-performance mobile apps to AI
-              automation and dedicated engineering teams, we partner with
-              ambitious companies from initial strategy through global launch.
+              {BRAND_INFO.name} delivers innovative software development, web
+              solutions, SEO, digital marketing, e-commerce, and AI automation
+              to help businesses grow online across international markets.
             </motion.p>
 
             <motion.div
@@ -250,7 +253,7 @@ export function HeroSection() {
                     type="button"
                     size="lg"
                     className="group h-12 w-full justify-center rounded-xl bg-brand-blue px-6 text-sm font-semibold text-white shadow-lg shadow-brand-blue/20 transition-all hover:bg-brand-blue-hover hover:shadow-xl hover:shadow-brand-blue/25 sm:w-auto cursor-pointer"
-                    onClick={() => openInquiryModal("Web & SaaS Product")}
+                    onClick={() => openInquiryModal("Web Development")}
                   >
                     <span>Start a Project</span>
                     <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -292,22 +295,18 @@ export function HeroSection() {
               </span>
               <span className="inline-flex items-center gap-2">
                 <span className="size-1.5 rounded-full bg-brand-blue" />
-                US · UK · India delivery
+                Surat HQ · Global Remote
               </span>
             </motion.div>
           </div>
 
-          {/* Right Dashboard Column with Blue/Violet Radial Glow */}
+          {/* Right Orbital Ecosystem Animation Column */}
           <motion.div
             initial={{ opacity: 0, x: 24, y: 8 }}
             animate={{ opacity: 1, x: 0, y: 0 }}
             transition={{ duration: 0.62, delay: 0.18, ease: EASE_CURVE }}
-            className="relative min-w-0 lg:col-span-5"
+            className="relative min-w-0 lg:col-span-6"
           >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-6 -z-10 rounded-[2rem] bg-[radial-gradient(ellipse_at_center,rgba(37,99,235,0.16),rgba(124,58,237,0.11)_48%,transparent_74%)] blur-2xl dark:bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.22),rgba(139,92,246,0.15)_48%,transparent_74%)]"
-            />
             <HeroSnapshotCard />
           </motion.div>
         </div>
@@ -336,14 +335,16 @@ export function HeroSection() {
         <Reveal
           delay={0.1}
           y={12}
-          className="mt-10 border-t border-border/60 pt-7 sm:mt-12 sm:pt-8"
+          className="mt-10 border-t border-border/60 pt-8 sm:mt-12 sm:pt-10"
         >
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
-            <span className="shrink-0 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-              Trusted by high-growth teams worldwide
+          <div className="flex flex-col items-center gap-8 text-center">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground/85">
+              Trusted by Global Teams &amp; High-Growth Scale-Ups
             </span>
 
-            <ClientLogoMarquee />
+            <div className="w-full">
+              <ClientLogoMarquee />
+            </div>
           </div>
         </Reveal>
       </div>

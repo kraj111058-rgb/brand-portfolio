@@ -18,25 +18,26 @@ const CASE_STUDY_IMAGES: Record<string, string> = {
 
 interface CaseStudyPreviewProps {
   study: CaseStudy;
-  featured?: boolean;
+  variant?: "card" | "modal";
   className?: string;
 }
 
 export function CaseStudyPreview({
   study,
-  featured = false,
+  variant = "modal",
   className,
 }: CaseStudyPreviewProps) {
   const imageSrc = CASE_STUDY_IMAGES[study.id] ?? finpulsePayImg;
+  const isCard = variant === "card";
 
   return (
     <div
       data-surface="navy"
       className={cn(
-        "relative w-full overflow-hidden rounded-xl border border-white/12 bg-brand-navy text-left",
-        featured
-          ? "aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[380px]"
-          : "aspect-[16/10]",
+        "relative aspect-[16/10] w-full overflow-hidden bg-brand-navy text-left",
+        isCard
+          ? "rounded-none border-b border-border/60"
+          : "rounded-xl border border-white/12",
         className
       )}
     >
@@ -47,15 +48,15 @@ export function CaseStudyPreview({
         className="size-full object-cover object-center transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
       />
 
-      {/* Subtle Bottom Scrim for Key Outcome Readout */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 bg-gradient-to-t from-[#050a18]/92 via-[#050a18]/65 to-transparent px-4 pt-9 pb-3">
-        <span className="font-mono text-base font-bold tracking-tight text-white sm:text-lg">
-          {study.metricValue}
-        </span>
-        <span className="text-[11px] font-medium text-slate-200/90">
-          {study.metricLabel}
-        </span>
-      </div>
+      {isCard && (
+        <div className="pointer-events-none absolute top-3 left-3 z-10 inline-flex max-w-[calc(100%-1.5rem)] items-center gap-1.5 rounded-full border border-black/5 bg-white/95 px-2.5 py-1 text-[11px] font-semibold tracking-tight text-brand-navy shadow-sm backdrop-blur-md dark:border-white/15 dark:bg-slate-950/90 dark:text-slate-100 sm:top-4 sm:left-4 sm:px-3 sm:text-xs">
+          <span
+            aria-hidden="true"
+            className="size-1.5 shrink-0 rounded-full bg-brand-blue"
+          />
+          <span className="truncate">{study.industry}</span>
+        </div>
+      )}
     </div>
   );
 }

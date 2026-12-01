@@ -31,10 +31,10 @@ export function CaseStudyDialog({ study, onClose }: CaseStudyDialogProps) {
     onClose();
     openInquiryModal(
       topic === "Mobile Apps"
-        ? "Mobile App (iOS / Android / Flutter)"
+        ? "Software & Apps"
         : topic === "AI & FinTech"
-          ? "AI Agents & Automation"
-          : "Web & SaaS Product"
+          ? "AI & Automation"
+          : "Web Development"
     );
   };
 

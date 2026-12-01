@@ -47,9 +47,9 @@ export function MobileNavDrawer() {
       <DrawerContent className="p-5 sm:p-6">
         <div className="pr-10">
           <DrawerTitle className="sr-only">{BRAND_INFO.name}</DrawerTitle>
-          <BrandLogo />
+          <BrandLogo className="h-12 sm:h-14" />
           <DrawerDescription className="mt-2 text-xs">
-            Software Engineering &amp; Product Design Studio
+            {BRAND_INFO.tagline}
           </DrawerDescription>
         </div>
 
@@ -83,16 +83,8 @@ export function MobileNavDrawer() {
         <div className="mt-auto flex flex-col gap-2.5 pt-6">
           <Button
             type="button"
-            variant="outline"
-            className="h-11 w-full rounded-xl border-border/80 font-semibold hover:border-brand-blue/40 cursor-pointer"
-            onClick={() => handleAction("Hire Dedicated Engineers")}
-          >
-            Hire Dedicated Engineers
-          </Button>
-          <Button
-            type="button"
             className="h-11 w-full rounded-xl bg-brand-blue font-semibold text-white shadow-sm shadow-brand-blue/25 hover:bg-brand-blue-hover cursor-pointer"
-            onClick={() => handleAction("Web & SaaS Product")}
+            onClick={() => handleAction("Web Development")}
           >
             <span>Start a Project</span>
             <ArrowUpRight className="size-4" />

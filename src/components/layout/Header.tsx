@@ -31,9 +31,9 @@ const Header = () => {
   });
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border/75 bg-background/85 backdrop-blur-xl supports-[backdrop-filter]:bg-background/75">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:h-[72px] sm:px-6 lg:px-8">
-        <BrandLogo showSubtitle />
+    <header className="sticky top-0 z-40 w-full border-b border-border/75 bg-background">
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:h-20 sm:px-6 lg:px-8">
+        <BrandLogo />
 
         <NavigationMenu className="hidden lg:flex">
           <NavigationMenuList className="gap-0.5">
@@ -86,22 +86,12 @@ const Header = () => {
             )}
           </Button>
 
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            className="hidden h-9 rounded-xl border-border/80 px-3.5 text-[13px] font-semibold transition-all hover:border-brand-blue/40 hover:bg-muted/70 xl:inline-flex cursor-pointer"
-            onClick={() => openInquiryModal("Hire Dedicated Engineers")}
-          >
-            Hire Developers
-          </Button>
-
           <MagneticWrap strength={0.18} className="hidden sm:inline-flex">
             <Button
               type="button"
               size="sm"
               className="group relative h-9 overflow-hidden rounded-xl bg-brand-blue px-4 text-[13px] font-semibold text-white shadow-sm shadow-brand-blue/25 transition-all duration-200 hover:bg-brand-blue-hover hover:shadow-md hover:shadow-brand-blue/30 cursor-pointer"
-              onClick={() => openInquiryModal("Web & SaaS Product")}
+              onClick={() => openInquiryModal("Web Development")}
             >
               <span>Start a Project</span>
               <ArrowUpRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

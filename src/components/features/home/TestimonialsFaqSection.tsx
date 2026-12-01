@@ -121,7 +121,7 @@ export function TestimonialsFaqSection() {
         <div className="text-left">
           <SectionHeading
             badge="Client Voices"
-            title="Trusted by product leaders for mission-critical launches"
+            title="What partners value about building and growing with us"
           />
 
           <Carousel
@@ -173,15 +173,15 @@ export function TestimonialsFaqSection() {
                         )}
                       >
                         <div>
-                          {/* Verified Impact Metric + Editorial Quote Mark */}
+                          {/* Client Service Delivered + Editorial Quote Mark */}
                           <div className="flex items-center justify-between gap-3">
                             <div className="inline-flex items-center gap-2 rounded-full border border-brand-blue/20 bg-brand-blue/6 px-3 py-1 dark:border-blue-400/25 dark:bg-blue-400/10">
                               <span
                                 aria-hidden="true"
-                                className="size-1.5 shrink-0 rounded-full bg-brand-blue dark:bg-blue-400"
+                                className="size-1.5 shrink-0 rounded-full bg-brand-blue dark:bg-blue-400 animate-pulse"
                               />
-                              <span className="font-mono text-[11px] font-semibold tracking-tight text-brand-blue dark:text-blue-300">
-                                {item.impact}
+                              <span className="truncate text-xs font-semibold tracking-tight text-brand-blue dark:text-blue-300">
+                                {item.service}
                               </span>
                             </div>
 
@@ -269,7 +269,7 @@ export function TestimonialsFaqSection() {
               <SectionHeading
                 badge="FAQ"
                 title="Frequently Asked Questions"
-                description="Clear answers on onboarding speed, intellectual property ownership, team integration, pricing structures, and ongoing support."
+                description="Find answers about our services, project process, communication, ownership, pricing, delivery timelines, and ongoing support."
               />
 
               <motion.div
@@ -284,17 +284,16 @@ export function TestimonialsFaqSection() {
                 className="mt-8 border-l-2 border-brand-blue/35 pl-4 dark:border-blue-400/35"
               >
                 <p className="max-w-[36ch] text-sm leading-relaxed text-muted-foreground">
-                  Have specific scope, timeline, or technical architecture
-                  questions? Speak directly with an engineering lead.
+                  Have more questions about our services or project requirements? Our team is ready to help you find the right solution.
                 </p>
 
                 <div className="mt-4">
                   <Button
                     type="button"
-                    onClick={() => openInquiryModal("Web & SaaS Product")}
+                    onClick={() => openInquiryModal("Web Development")}
                     className="group h-10 cursor-pointer rounded-xl bg-brand-navy px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-blue dark:bg-brand-blue dark:hover:bg-brand-blue-hover"
                   >
-                    <span>Ask a Technical Lead</span>
+                    <span>Talk to Our Team</span>
                     <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" />
                   </Button>
                 </div>

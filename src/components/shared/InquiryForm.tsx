@@ -58,11 +58,11 @@ export function InquiryForm({
       nextErrors.name = "Please enter your full name.";
     }
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      nextErrors.email = "Please enter a valid work email address.";
+      nextErrors.email = "Please enter a valid business email address.";
     }
     if (brief.trim().length < 12) {
       nextErrors.brief =
-        "Please share a brief overview of your project or timeline.";
+        "Please share a brief overview of your project or requirements.";
     }
 
     if (Object.keys(nextErrors).length > 0) {
@@ -131,7 +131,7 @@ export function InquiryForm({
                   setName(e.target.value);
                   clearError("name");
                 }}
-                placeholder="Alex Morgan"
+                placeholder="Enter your full name"
               />
             }
           />
@@ -140,7 +140,7 @@ export function InquiryForm({
 
         <Field.Root name="email" className="flex flex-col gap-1.5">
           <Field.Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            Work Email *
+            Business Email *
           </Field.Label>
           <Field.Control
             render={
@@ -162,14 +162,14 @@ export function InquiryForm({
       {!compact && (
         <Field.Root name="company" className="flex flex-col gap-1.5">
           <Field.Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            Company Name
+            Company / Organization
           </Field.Label>
           <Field.Control
             render={
               <Input
                 value={company}
                 onChange={(e) => setCompany(e.target.value)}
-                placeholder="Acme Inc. (Optional)"
+                placeholder="Enter your company name (Optional)"
               />
             }
           />
@@ -179,7 +179,7 @@ export function InquiryForm({
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field.Root name="service" className="flex flex-col gap-1.5">
           <Field.Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            Project Type
+            What Do You Need?
           </Field.Label>
           <Select
             value={service}
@@ -202,7 +202,7 @@ export function InquiryForm({
 
         <Field.Root name="budget" className="flex flex-col gap-1.5">
           <Field.Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            Estimated Budget
+            Estimated Project Budget
           </Field.Label>
           <Select
             value={budget}
@@ -226,7 +226,7 @@ export function InquiryForm({
 
       <Field.Root name="brief" className="flex flex-col gap-1.5">
         <Field.Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          Project Details &amp; Timeline *
+          Project Details &amp; Requirements *
         </Field.Label>
         <Field.Control
           render={
@@ -237,7 +237,7 @@ export function InquiryForm({
                 clearError("brief");
               }}
               className={compact ? "min-h-24" : "min-h-28"}
-              placeholder="Share your target launch date, key goals, or team requirements..."
+              placeholder="Tell us about your project, goals, key requirements, and expected timeline..."
             />
           }
         />
@@ -255,7 +255,7 @@ export function InquiryForm({
           size="lg"
           className="h-11 rounded-xl bg-indigo-600 px-6 font-semibold text-white hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400 cursor-pointer"
         >
-          <span>Request a Proposal</span>
+          <span>Request a Project Proposal</span>
           <ArrowRight className="size-4" />
         </Button>
       </div>

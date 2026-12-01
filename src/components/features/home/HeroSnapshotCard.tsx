@@ -1,439 +1,409 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
-  animate,
   motion,
+  useAnimationFrame,
   useMotionValue,
   useReducedMotion,
   useTransform,
+  type MotionValue,
 } from "framer-motion";
-import {
-  Activity,
-  CheckCircle2,
-  Cpu,
-  Layers,
-  ShieldCheck,
-  Smartphone,
-  Sparkles,
-  TrendingUp,
-} from "lucide-react";
 
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { EASE_CURVE, SPRINGS, TRANSITIONS } from "@/lib/motion";
+import nexvionEmblem from "@/assets/brand/nexvion-emblem.png";
+import { OfficialTechLogo } from "@/components/features/home/TechStackSection";
+import { SPRINGS } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-const HERO_TABS = [
-  { id: "saas", label: "SaaS", icon: Layers },
-  { id: "mobile", label: "FinTech", icon: Smartphone },
-  { id: "ai", label: "AI Ops", icon: Cpu },
-] as const;
+type RingKey = "inner" | "middle" | "outer";
 
-const SAAS_VELOCITY_BARS = [
-  { label: "Q1", value: 46, metric: "1.4x" },
-  { label: "Q2", value: 62, metric: "1.9x" },
-  { label: "Q3", value: 58, metric: "1.8x" },
-  { label: "Q4", value: 78, metric: "2.4x" },
-  { label: "Q5", value: 88, metric: "2.8x" },
-  { label: "Now", value: 96, metric: "3.2x" },
-];
-
-const FINTECH_BENCHMARKS = [
-  { label: "iOS & Android Parity", value: 100, suffix: "%" },
-  { label: "Onboarding Flow Completion", value: 91, suffix: "%" },
-  { label: "Crash-Free Sessions", value: 99.94, decimals: 2, suffix: "%" },
-];
-
-const AI_PIPELINE_STAGES = [
-  { stage: "Vector Retrieval", score: 96, latency: "1.8s" },
-  { stage: "Policy Verification", score: 94, latency: "3.2s" },
-  { stage: "Grounded Response", score: 98, latency: "6.0s" },
-];
-
-interface AnimatedCounterProps {
-  target: number;
-  decimals?: number;
-  prefix?: string;
-  suffix?: string;
-  className?: string;
+interface OrbitTechItem {
+  label: string;
+  iconName: string;
+  angleDeg: number;
 }
 
-function AnimatedCounter({
-  target,
-  decimals = 0,
-  prefix = "",
-  suffix = "",
-  className,
-}: AnimatedCounterProps) {
-  const prefersReducedMotion = useReducedMotion();
-  const motionValue = useMotionValue(prefersReducedMotion ? target : 0);
-  const formatted = useTransform(
-    motionValue,
-    (latest) => `${prefix}${latest.toFixed(decimals)}${suffix}`
+const OUTER_ORBIT_TECH: OrbitTechItem[] = [
+  { label: "React", iconName: "React", angleDeg: 0 },
+  { label: "Google Ads", iconName: "Google Ads", angleDeg: 60 },
+  { label: "Node.js", iconName: "Node.js", angleDeg: 120 },
+  { label: "Flutter", iconName: "Flutter", angleDeg: 180 },
+  { label: "AWS", iconName: "AWS", angleDeg: 240 },
+  { label: "Gemini AI", iconName: "Gemini API", angleDeg: 300 },
+];
+
+const MIDDLE_ORBIT_TECH: OrbitTechItem[] = [
+  { label: "Next.js", iconName: "Next.js", angleDeg: 45 },
+  { label: "Meta Ads", iconName: "Meta Ads", angleDeg: 135 },
+  { label: "Figma", iconName: "Figma", angleDeg: 225 },
+  { label: "Python", iconName: "Python", angleDeg: 315 },
+];
+
+const INNER_ORBIT_TECH: OrbitTechItem[] = [
+  { label: "SEO", iconName: "SEO", angleDeg: 0 },
+  { label: "GA4", iconName: "GA4", angleDeg: 180 },
+];
+
+const ALL_ORBIT_ITEMS = [
+  ...INNER_ORBIT_TECH,
+  ...MIDDLE_ORBIT_TECH,
+  ...OUTER_ORBIT_TECH,
+];
+
+const ORBIT_ACCENT_DOTS = [
+  { angleDeg: 30, className: "size-1.5 sm:size-2 rounded-[2px] bg-brand-violet/80" },
+  { angleDeg: 150, className: "size-1 sm:size-1.5 rounded-full bg-brand-blue/80" },
+  { angleDeg: 270, className: "size-1.5 sm:size-2 rounded-[2px] bg-sky-400/85" },
+];
+
+const OUTER_SPEED_RAD_PER_MS = (Math.PI * 2) / 42000;
+const MIDDLE_SPEED_RAD_PER_MS = -(Math.PI * 2) / 32000;
+const INNER_SPEED_RAD_PER_MS = (Math.PI * 2) / 24000;
+
+function getCircleDotPosition(angleDeg: number) {
+  const rad = (angleDeg * Math.PI) / 180;
+  return {
+    left: `${(50 + 50 * Math.cos(rad)).toFixed(2)}%`,
+    top: `${(50 + 50 * Math.sin(rad)).toFixed(2)}%`,
+  };
+}
+
+interface OrbitingTechPillProps {
+  item: OrbitTechItem;
+  ring: RingKey;
+  radiusPx: number;
+  orbitAngle: MotionValue<number>;
+  activePill: string | null;
+  onHoverPill: (label: string | null, ring: RingKey | null) => void;
+  onSelectPill: (label: string, ring: RingKey) => void;
+  prefersReducedMotion: boolean | null;
+  compact?: boolean;
+}
+
+function OrbitingTechPill({
+  item,
+  ring,
+  radiusPx,
+  orbitAngle,
+  activePill,
+  onHoverPill,
+  onSelectPill,
+  prefersReducedMotion,
+  compact = false,
+}: OrbitingTechPillProps) {
+  const baseRad = (item.angleDeg * Math.PI) / 180;
+  const x = useTransform(
+    orbitAngle,
+    (theta) => Math.cos(baseRad + theta) * radiusPx
+  );
+  const y = useTransform(
+    orbitAngle,
+    (theta) => Math.sin(baseRad + theta) * radiusPx
   );
 
-  useEffect(() => {
-    if (prefersReducedMotion) {
-      motionValue.set(target);
-      return;
-    }
-
-    motionValue.set(0);
-    const controls = animate(motionValue, target, {
-      duration: 0.85,
-      ease: EASE_CURVE,
-    });
-
-    return () => controls.stop();
-  }, [motionValue, prefersReducedMotion, target]);
+  const isHighlighted = activePill === item.label;
+  const isDimmed = activePill !== null && !isHighlighted;
 
   return (
-    <motion.span className={cn("tabular-nums", className)}>
-      {formatted}
-    </motion.span>
+    <motion.div
+      style={{ x, y }}
+      className={cn(
+        "pointer-events-none absolute top-1/2 left-1/2 will-change-transform",
+        isHighlighted ? "z-50" : "z-30"
+      )}
+    >
+      <div className="pointer-events-auto -translate-x-1/2 -translate-y-1/2">
+        <motion.div
+          role="button"
+          tabIndex={0}
+          aria-label={item.label}
+          onMouseEnter={() => onHoverPill(item.label, ring)}
+          onMouseLeave={() => onHoverPill(null, null)}
+          onFocus={() => onHoverPill(item.label, ring)}
+          onBlur={() => onHoverPill(null, null)}
+          onClick={() => onSelectPill(item.label, ring)}
+          animate={
+            prefersReducedMotion
+              ? { opacity: isDimmed ? 0.6 : 1 }
+              : {
+                  scale: isHighlighted ? 1.12 : isDimmed ? 0.96 : 1,
+                  y: isHighlighted ? -3 : 0,
+                  opacity: isDimmed ? 0.6 : 1,
+                }
+          }
+          transition={SPRINGS.tactile}
+          className={cn(
+            "cursor-pointer inline-flex items-center justify-center rounded-full border backdrop-blur-md transition-[border-color,box-shadow,background-color] duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue",
+            // On mobile (< sm): crisp circular icon badges prevent overlap; on sm+: full icon + label pills
+            compact
+              ? "size-7 p-1 min-[375px]:size-8 min-[480px]:size-10 min-[480px]:p-1.5 sm:size-auto sm:gap-1.5 sm:px-2.5 sm:py-1"
+              : "size-8 p-1 min-[375px]:size-9 min-[480px]:size-11 min-[480px]:p-1.5 sm:size-auto sm:gap-2 sm:px-3 sm:py-1.5 xl:px-3.5",
+            isHighlighted
+              ? "border-brand-blue/65 bg-card shadow-[0_14px_30px_-6px_rgba(37,99,235,0.32)] ring-2 ring-brand-blue/20 dark:border-blue-400/70 dark:bg-brand-navy-elevated dark:shadow-[0_16px_34px_-6px_rgba(59,130,246,0.35)] dark:ring-blue-400/20"
+              : "border-border/85 bg-card/95 shadow-[0_8px_22px_-6px_rgba(9,17,36,0.14)] dark:border-white/15 dark:bg-brand-navy-elevated/95 dark:shadow-[0_10px_24px_-6px_rgba(0,0,0,0.6)]"
+          )}
+        >
+          <OfficialTechLogo
+            name={item.iconName}
+            className={cn(
+              "shrink-0 transition-transform duration-200",
+              compact
+                ? "size-4 min-[375px]:size-5 min-[480px]:size-6 sm:size-4 xl:size-[18px]"
+                : "size-5 min-[375px]:size-6 min-[480px]:size-7 sm:size-[18px] xl:size-5"
+            )}
+          />
+          <span
+            className={cn(
+              "hidden whitespace-nowrap font-semibold tracking-tight transition-colors duration-200 sm:inline",
+              isHighlighted
+                ? "text-brand-blue dark:text-blue-300"
+                : "text-foreground",
+              compact ? "sm:text-[10px] xl:text-[11px]" : "sm:text-[11px] xl:text-xs"
+            )}
+          >
+            {item.label}
+          </span>
+        </motion.div>
+      </div>
+    </motion.div>
   );
 }
 
 export function HeroSnapshotCard() {
   const prefersReducedMotion = useReducedMotion();
-  const [activeTab, setActiveTab] = useState<string>("saas");
-  const [hoveredBarIndex, setHoveredBarIndex] = useState<number | null>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const stageHoveredRef = useRef(false);
+  const speedScaleRef = useRef(1);
+
+  const [stageSize, setStageSize] = useState(428);
+  const [hoveredPill, setHoveredPill] = useState<string | null>(null);
+  const [tappedPill, setTappedPill] = useState<string>("React");
+  const [hoveredRing, setHoveredRing] = useState<RingKey | null>(null);
+  const pillHoveredRef = useRef(false);
+
+  const outerAngle = useMotionValue(0);
+  const middleAngle = useMotionValue(0);
+  const innerAngle = useMotionValue(0);
+
+  const outerDeg = useTransform(outerAngle, (r) => (r * 180) / Math.PI);
+  const middleDeg = useTransform(middleAngle, (r) => (r * 180) / Math.PI);
+
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+
+    const updateSize = () => {
+      const width = el.getBoundingClientRect().width;
+      if (width > 0) setStageSize(width);
+    };
+
+    updateSize();
+    const observer = new ResizeObserver(updateSize);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useAnimationFrame((_, delta) => {
+    if (prefersReducedMotion) return;
+    const dt = Math.min(delta, 80);
+
+    const targetSpeed = pillHoveredRef.current
+      ? 0
+      : stageHoveredRef.current
+        ? 0.25
+        : 1;
+    const damping = 1 - Math.exp(-dt * 0.012);
+    speedScaleRef.current += (targetSpeed - speedScaleRef.current) * damping;
+
+    if (speedScaleRef.current < 0.002 && targetSpeed === 0) {
+      speedScaleRef.current = 0;
+      return;
+    }
+
+    const effDt = dt * speedScaleRef.current;
+    outerAngle.set(outerAngle.get() + effDt * OUTER_SPEED_RAD_PER_MS);
+    middleAngle.set(middleAngle.get() + effDt * MIDDLE_SPEED_RAD_PER_MS);
+    innerAngle.set(innerAngle.get() + effDt * INNER_SPEED_RAD_PER_MS);
+  });
+
+  const handleHoverPill = (label: string | null, ring: RingKey | null) => {
+    pillHoveredRef.current = label !== null;
+    setHoveredPill(label);
+    setHoveredRing(ring);
+    if (label) setTappedPill(label);
+  };
+
+  const handleSelectPill = (label: string, ring: RingKey) => {
+    setTappedPill(label);
+    setHoveredRing(ring);
+  };
+
+  // Exact proportional spacing at every breakpoint:
+  // Center N radius = 10% -> Ring 1 = 23.3% (gap 13.3%) -> Ring 2 = 36.6% (gap 13.3%) -> Ring 3 = 50% (gap 13.4%)
+  const outerRadius = stageSize * 0.5;
+  const middleRadius = stageSize * 0.366;
+  const innerRadius = stageSize * 0.233;
+
+  const mobileActiveItem =
+    ALL_ORBIT_ITEMS.find((i) => i.label === (hoveredPill ?? tappedPill)) ??
+    ALL_ORBIT_ITEMS[0];
 
   return (
-    <motion.div
-      animate={prefersReducedMotion ? undefined : { y: [0, -6, 0] }}
-      transition={
-        prefersReducedMotion
-          ? undefined
-          : { duration: 6.5, repeat: Infinity, ease: "easeInOut" }
-      }
-      className="relative mx-auto w-full max-w-xl lg:max-w-none"
-    >
+    <div className="mx-auto flex w-full flex-col items-center justify-center py-4 sm:px-6 sm:py-8 lg:px-4 xl:px-6">
       <div
-        data-surface="navy"
-        className="group/card relative overflow-hidden rounded-2xl border border-white/12 bg-brand-navy/95 p-4 text-left text-white shadow-[0_28px_70px_-18px_rgba(9,17,36,0.34)] backdrop-blur-xl transition-colors duration-300 hover:border-blue-400/35 sm:p-6 dark:border-blue-400/20 dark:shadow-[0_28px_70px_-18px_rgba(0,0,0,0.65)]"
+        ref={stageRef}
+        onMouseEnter={() => {
+          stageHoveredRef.current = true;
+        }}
+        onMouseLeave={() => {
+          stageHoveredRef.current = false;
+          handleHoverPill(null, null);
+        }}
+        aria-label="Technologies and digital marketing platforms powering Nexvion"
+        className="relative flex size-[244px] shrink-0 items-center justify-center min-[375px]:size-[292px] min-[480px]:size-[356px] sm:size-[400px] lg:size-[332px] xl:size-[428px] 2xl:size-[468px]"
       >
+        {/* Subtle Ambient Radial Glow Behind Core */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 right-6 left-6 h-px bg-gradient-to-r from-transparent via-blue-400/50 to-transparent"
+          className="pointer-events-none absolute inset-[26%] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.12),rgba(124,58,237,0.09)_54%,transparent_76%)] blur-xl dark:bg-[radial-gradient(circle,rgba(59,130,246,0.2),rgba(139,92,246,0.14)_54%,transparent_76%)]"
         />
-        <div
+
+        {/* Ring 3 — Outer Track (r = 50%, inset-0) */}
+        <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-20 -right-16 size-56 rounded-full bg-brand-violet/20 blur-3xl transition-opacity duration-500 group-hover/card:opacity-100"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 -left-16 size-52 rounded-full bg-brand-blue/15 blur-3xl"
-        />
-
-        <div className="relative z-10 mb-4 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5">
-            <motion.span
-              aria-hidden="true"
-              animate={
-                prefersReducedMotion
-                  ? undefined
-                  : { scale: [1, 1.35, 1], opacity: [0.9, 0.4, 0.9] }
-              }
-              transition={
-                prefersReducedMotion
-                  ? undefined
-                  : { duration: 2.4, repeat: Infinity, ease: "easeInOut" }
-              }
-              className="size-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)]"
-            />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-300">
-              Engineering Telemetry
-            </span>
-          </div>
-
-          <span className="inline-flex items-center rounded-full border border-white/12 bg-white/6 px-2.5 py-0.5 text-[11px] font-medium text-slate-300">
-            Sample Benchmarks
-          </span>
-        </div>
-
-        <Tabs
-          value={activeTab}
-          onValueChange={(val) => {
-            if (typeof val === "string") {
-              setActiveTab(val);
-              setHoveredBarIndex(null);
-            }
-          }}
-          className="relative z-10 gap-4"
+          style={prefersReducedMotion ? undefined : { rotate: outerDeg }}
+          className={cn(
+            "pointer-events-none absolute inset-0 rounded-full border border-dashed transition-colors duration-300",
+            hoveredRing === "outer"
+              ? "border-brand-blue/65 dark:border-blue-400/65"
+              : "border-brand-blue/30 dark:border-blue-400/25"
+          )}
         >
-          <TabsList className="grid w-full grid-cols-3 rounded-xl border border-white/10 bg-[#050a18]/80 p-1">
-            {HERO_TABS.map((tab) => {
-              const Icon = tab.icon;
-              const isActive = activeTab === tab.id;
-              return (
-                <TabsTrigger
-                  key={tab.id}
-                  value={tab.id}
-                  className={cn(
-                    "relative z-0 rounded-lg px-2 py-2 text-xs font-semibold transition-colors data-[active]:border-transparent data-[active]:bg-transparent data-[active]:shadow-none",
-                    isActive
-                      ? "text-white"
-                      : "text-slate-400 hover:text-slate-200"
-                  )}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="hero-tab-pill"
-                      transition={SPRINGS.tactile}
-                      className="absolute inset-0 -z-10 rounded-lg bg-gradient-to-r from-brand-blue to-brand-violet shadow-sm shadow-blue-600/30"
-                    />
-                  )}
-                  <Icon className="size-3.5 shrink-0" />
-                  <span>{tab.label}</span>
-                </TabsTrigger>
-              );
-            })}
-          </TabsList>
-
-          <TabsContent value={activeTab}>
-            <AnimatePresence mode="wait">
-              {activeTab === "saas" && (
-                <motion.div
-                  key="saas"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={TRANSITIONS.tabSwitch}
-                  className="space-y-4 rounded-xl border border-white/10 bg-[#081024]/85 p-4"
-                >
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div>
-                      <p className="text-xs font-medium text-slate-400">
-                        Cloud Platform SLA Target
-                      </p>
-                      <p className="mt-0.5 text-2xl font-bold tracking-tight text-white sm:text-[1.65rem]">
-                        <AnimatedCounter target={99.98} decimals={2} suffix="%" />{" "}
-                        <span className="text-base font-semibold text-slate-300">
-                          Uptime
-                        </span>
-                      </p>
-                    </div>
-                    <span className="inline-flex items-center gap-1 rounded-full border border-blue-400/25 bg-blue-500/15 px-2.5 py-1 text-xs font-semibold text-blue-200">
-                      <TrendingUp className="size-3.5" />
-                      <AnimatedCounter prefix="+" target={42} suffix="%" />{" "}
-                      Release Velocity
-                    </span>
-                  </div>
-
-                  <div className="rounded-xl border border-white/8 bg-[#050a18]/65 p-3">
-                    <div className="mb-2 flex items-center justify-between text-[11px] text-slate-400">
-                      <span>Sprint Deployment Throughput</span>
-                      <span className="font-mono text-blue-300">
-                        {hoveredBarIndex !== null
-                          ? `${SAAS_VELOCITY_BARS[hoveredBarIndex].label}: ${SAAS_VELOCITY_BARS[hoveredBarIndex].metric}`
-                          : "6-Cycle Index"}
-                      </span>
-                    </div>
-
-                    <div className="relative grid h-24 grid-cols-6 items-end gap-2 pt-3">
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 top-1/2 border-t border-dashed border-white/10"
-                      />
-                      {SAAS_VELOCITY_BARS.map((bar, idx) => {
-                        const isBarHighlighted = hoveredBarIndex === idx;
-                        return (
-                          <div
-                            key={bar.label}
-                            onMouseEnter={() => setHoveredBarIndex(idx)}
-                            onMouseLeave={() => setHoveredBarIndex(null)}
-                            className="group/bar relative flex h-full flex-col items-center justify-end gap-1.5"
-                          >
-                            <div className="flex h-full w-full items-end">
-                              <motion.div
-                                initial={{ scaleY: prefersReducedMotion ? 1 : 0 }}
-                                animate={{ scaleY: 1 }}
-                                transition={{
-                                  duration: prefersReducedMotion ? 0 : 0.48,
-                                  delay: prefersReducedMotion ? 0 : idx * 0.055,
-                                  ease: EASE_CURVE,
-                                }}
-                                style={{ height: `${bar.value}%` }}
-                                className={cn(
-                                  "w-full origin-bottom rounded-t-md bg-gradient-to-t from-brand-blue via-blue-400 to-violet-400 transition-[opacity,filter,box-shadow] duration-200",
-                                  isBarHighlighted
-                                    ? "opacity-100 brightness-110 shadow-[0_0_16px_rgba(59,130,246,0.45)]"
-                                    : "opacity-85 group-hover/bar:opacity-100"
-                                )}
-                              />
-                            </div>
-                            <span className="font-mono text-[10px] text-slate-400 transition-colors group-hover/bar:text-blue-200">
-                              {bar.label}
-                            </span>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-2.5 text-xs">
-                    <div className="rounded-xl border border-white/10 bg-[#050a18]/65 p-3 transition-colors hover:border-blue-400/30">
-                      <p className="text-slate-400">Lighthouse Target</p>
-                      <p className="mt-1 font-mono text-sm font-bold text-white">
-                        <AnimatedCounter target={98} suffix=" / 100" />
-                      </p>
-                    </div>
-                    <div className="rounded-xl border border-white/10 bg-[#050a18]/65 p-3 transition-colors hover:border-violet-400/30">
-                      <p className="text-slate-400">Delivery Cadence</p>
-                      <p className="mt-1 font-mono text-sm font-bold text-white">
-                        2-Week Sprints
-                      </p>
-                    </div>
-                  </div>
-                </motion.div>
+          {ORBIT_ACCENT_DOTS.map((dot) => (
+            <span
+              key={dot.angleDeg}
+              style={getCircleDotPosition(dot.angleDeg)}
+              className={cn(
+                "absolute -translate-x-1/2 -translate-y-1/2",
+                dot.className
               )}
+            />
+          ))}
+        </motion.div>
 
-              {activeTab === "mobile" && (
-                <motion.div
-                  key="mobile"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={TRANSITIONS.tabSwitch}
-                  className="space-y-4 rounded-xl border border-white/10 bg-[#081024]/85 p-4"
-                >
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div>
-                      <p className="text-xs font-medium text-slate-400">
-                        Wallet Throughput Architecture
-                      </p>
-                      <p className="mt-0.5 text-2xl font-bold tracking-tight text-white sm:text-[1.65rem]">
-                        <AnimatedCounter target={2.4} decimals={1} suffix="M+" />{" "}
-                        <span className="text-base font-semibold text-slate-300">
-                          Monthly Txns
-                        </span>
-                      </p>
-                    </div>
-                    <span className="inline-flex items-center gap-1 rounded-full border border-violet-400/25 bg-violet-500/15 px-2.5 py-1 text-xs font-semibold text-violet-200">
-                      <ShieldCheck className="size-3.5" />
-                      Biometric KYC
-                    </span>
-                  </div>
+        {/* Ring 2 — Middle Track (r = 36.6%, inset-[13.4%]) */}
+        <motion.div
+          aria-hidden="true"
+          style={prefersReducedMotion ? undefined : { rotate: middleDeg }}
+          className={cn(
+            "pointer-events-none absolute inset-[13.4%] rounded-full border border-dashed transition-colors duration-300",
+            hoveredRing === "middle"
+              ? "border-brand-violet/65 dark:border-violet-400/65"
+              : "border-brand-violet/30 dark:border-violet-400/25"
+          )}
+        />
 
-                  <div className="space-y-2.5">
-                    {FINTECH_BENCHMARKS.map((row, idx) => (
-                      <div
-                        key={row.label}
-                        className="rounded-xl border border-white/10 bg-[#050a18]/65 p-3 transition-colors hover:border-blue-400/30"
-                      >
-                        <div className="flex items-center justify-between text-xs">
-                          <span className="font-medium text-slate-300">
-                            {row.label}
-                          </span>
-                          <span className="font-mono font-bold text-white">
-                            <AnimatedCounter
-                              target={row.value}
-                              decimals={row.decimals ?? 0}
-                              suffix={row.suffix}
-                            />
-                          </span>
-                        </div>
-                        <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
-                          <motion.div
-                            initial={{ width: prefersReducedMotion ? `${row.value}%` : "0%" }}
-                            animate={{ width: `${row.value}%` }}
-                            transition={{
-                              duration: prefersReducedMotion ? 0 : 0.7,
-                              delay: prefersReducedMotion ? 0 : idx * 0.08,
-                              ease: EASE_CURVE,
-                            }}
-                            className="h-full rounded-full bg-gradient-to-r from-brand-blue to-brand-violet"
-                          />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+        {/* Ring 1 — Innermost Track (r = 23.3%, inset-[26.7%]) */}
+        <div
+          aria-hidden="true"
+          className={cn(
+            "pointer-events-none absolute inset-[26.7%] rounded-full border transition-colors duration-300",
+            hoveredRing === "inner"
+              ? "border-brand-blue/65 dark:border-blue-400/65"
+              : "border-brand-blue/25 dark:border-blue-400/25"
+          )}
+        />
 
-                  <div className="flex items-center gap-2 text-xs text-slate-300">
-                    <CheckCircle2 className="size-4 shrink-0 text-blue-400" />
-                    <span>Flutter, React Native, Swift &amp; Kotlin pipelines</span>
-                  </div>
-                </motion.div>
-              )}
+        {/* Ring 3 — 6 Outer Nodes */}
+        {OUTER_ORBIT_TECH.map((item) => (
+          <OrbitingTechPill
+            key={item.label}
+            item={item}
+            ring="outer"
+            radiusPx={outerRadius}
+            orbitAngle={outerAngle}
+            activePill={hoveredPill}
+            onHoverPill={handleHoverPill}
+            onSelectPill={handleSelectPill}
+            prefersReducedMotion={prefersReducedMotion}
+          />
+        ))}
 
-              {activeTab === "ai" && (
-                <motion.div
-                  key="ai"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={TRANSITIONS.tabSwitch}
-                  className="space-y-4 rounded-xl border border-white/10 bg-[#081024]/85 p-4"
-                >
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div>
-                      <p className="text-xs font-medium text-slate-400">
-                        Support Copilot Target
-                      </p>
-                      <p className="mt-0.5 text-2xl font-bold tracking-tight text-white sm:text-[1.65rem]">
-                        <AnimatedCounter target={68} suffix="%" />{" "}
-                        <span className="text-base font-semibold text-slate-300">
-                          Auto-Resolved
-                        </span>
-                      </p>
-                    </div>
-                    <span className="inline-flex items-center gap-1 rounded-full border border-violet-400/25 bg-violet-500/15 px-2.5 py-1 text-xs font-semibold text-violet-200">
-                      <Sparkles className="size-3.5" />
-                      Citation Grounded
-                    </span>
-                  </div>
+        {/* Ring 2 — 4 Middle Nodes */}
+        {MIDDLE_ORBIT_TECH.map((item) => (
+          <OrbitingTechPill
+            key={item.label}
+            item={item}
+            ring="middle"
+            radiusPx={middleRadius}
+            orbitAngle={middleAngle}
+            activePill={hoveredPill}
+            onHoverPill={handleHoverPill}
+            onSelectPill={handleSelectPill}
+            prefersReducedMotion={prefersReducedMotion}
+          />
+        ))}
 
-                  <div className="space-y-2.5 rounded-xl border border-white/10 bg-[#050a18]/65 p-3.5 text-xs">
-                    <div className="flex items-center justify-between text-slate-400">
-                      <span className="inline-flex items-center gap-1.5 font-semibold text-white">
-                        <Activity className="size-3.5 text-blue-400" />
-                        Agent Execution Pipeline
-                      </span>
-                      <span className="font-mono text-blue-300">
-                        <AnimatedCounter target={11} suffix="s median" />
-                      </span>
-                    </div>
+        {/* Ring 1 — 2 Inner Nodes */}
+        {INNER_ORBIT_TECH.map((item) => (
+          <OrbitingTechPill
+            key={item.label}
+            item={item}
+            ring="inner"
+            radiusPx={innerRadius}
+            orbitAngle={innerAngle}
+            activePill={hoveredPill}
+            onHoverPill={handleHoverPill}
+            onSelectPill={handleSelectPill}
+            prefersReducedMotion={prefersReducedMotion}
+            compact
+          />
+        ))}
 
-                    <div className="space-y-2 pt-1">
-                      {AI_PIPELINE_STAGES.map((item, idx) => (
-                        <div key={item.stage} className="space-y-1">
-                          <div className="flex items-center justify-between text-[11px]">
-                            <span className="text-slate-300">{item.stage}</span>
-                            <span className="font-mono text-slate-400">
-                              {item.latency} · {item.score}%
-                            </span>
-                          </div>
-                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
-                            <motion.div
-                              initial={{
-                                width: prefersReducedMotion ? `${item.score}%` : "0%",
-                              }}
-                              animate={{ width: `${item.score}%` }}
-                              transition={{
-                                duration: prefersReducedMotion ? 0 : 0.65,
-                                delay: prefersReducedMotion ? 0 : idx * 0.08,
-                                ease: EASE_CURVE,
-                              }}
-                              className="h-full rounded-full bg-gradient-to-r from-brand-blue to-brand-violet"
-                            />
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
+        {/* Center Nexvion Core (Always exact 20% diameter = 10% radius across all devices) */}
+        <div className="relative z-20 flex size-[20%] items-center justify-center">
+          {!prefersReducedMotion && (
+            <motion.div
+              aria-hidden="true"
+              animate={{ scale: [1, 1.24, 1.32], opacity: [0.35, 0.1, 0] }}
+              transition={{ duration: 3, repeat: Infinity, ease: "easeOut" }}
+              className="pointer-events-none absolute inset-0 rounded-full border border-brand-blue/35"
+            />
+          )}
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
-                    <span>Grounded in private enterprise docs</span>
-                    <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[11px] font-medium text-slate-200">
-                      SOC 2 Aligned
-                    </span>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </TabsContent>
-        </Tabs>
+          <motion.div
+            animate={prefersReducedMotion ? undefined : { y: [0, -3, 0] }}
+            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+            className="relative flex size-full items-center justify-center rounded-full border border-brand-blue/25 bg-card p-[10%] shadow-[0_12px_34px_-8px_rgba(37,99,235,0.22)] dark:border-blue-400/25 dark:bg-brand-navy-elevated dark:shadow-[0_14px_36px_-8px_rgba(0,0,0,0.65)]"
+          >
+            <img
+              src={nexvionEmblem}
+              alt="Nexvion Technologies Stack"
+              width={256}
+              height={256}
+              className="size-full object-contain"
+            />
+          </motion.div>
+        </div>
       </div>
-    </motion.div>
+
+      {/* Compact Active Label Readout on Mobile (< sm) where Orbiting Nodes show Clean Icons */}
+      <div className="mt-6 flex items-center justify-center sm:hidden">
+        <div className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-card/95 px-3.5 py-1.5 shadow-xs dark:border-white/15 dark:bg-brand-navy-elevated/95">
+          <AnimatePresence mode="wait">
+            <motion.span
+              key={mobileActiveItem.label}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 3 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReducedMotion ? undefined : { opacity: 0, y: -3 }}
+              transition={{ duration: 0.18 }}
+              className="inline-flex items-center gap-2 text-xs font-semibold text-foreground"
+            >
+              <OfficialTechLogo name={mobileActiveItem.iconName} className="size-4.5 shrink-0" />
+              <span>{mobileActiveItem.label}</span>
+            </motion.span>
+          </AnimatePresence>
+        </div>
+      </div>
+    </div>
   );
 }

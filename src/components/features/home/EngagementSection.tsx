@@ -36,28 +36,32 @@ function ProcessStepIcon({
 
 /* ─── Restrained Electric Blue & Violet Accents ─────────────── */
 interface StepAccent {
-  labelText: string;
+  pillClass: string;
   indicatorHover: string;
 }
 
 const STEP_ACCENTS: Record<string, StepAccent> = {
   "01": {
-    labelText: "text-brand-blue dark:text-blue-400",
+    pillClass:
+      "border-brand-blue/20 bg-brand-blue/8 text-brand-blue group-hover:border-brand-blue/40 group-hover:bg-brand-blue/12 dark:border-blue-400/25 dark:bg-blue-500/15 dark:text-blue-300",
     indicatorHover:
       "group-hover:border-brand-blue/60 group-hover:text-brand-blue dark:group-hover:border-blue-400/60 dark:group-hover:text-blue-400",
   },
   "02": {
-    labelText: "text-brand-violet dark:text-violet-400",
+    pillClass:
+      "border-brand-violet/20 bg-brand-violet/8 text-brand-violet group-hover:border-brand-violet/40 group-hover:bg-brand-violet/12 dark:border-violet-400/25 dark:bg-violet-500/15 dark:text-violet-300",
     indicatorHover:
       "group-hover:border-brand-violet/60 group-hover:text-brand-violet dark:group-hover:border-violet-400/60 dark:group-hover:text-violet-400",
   },
   "03": {
-    labelText: "text-brand-blue dark:text-blue-400",
+    pillClass:
+      "border-brand-blue/20 bg-brand-blue/8 text-brand-blue group-hover:border-brand-blue/40 group-hover:bg-brand-blue/12 dark:border-blue-400/25 dark:bg-blue-500/15 dark:text-blue-300",
     indicatorHover:
       "group-hover:border-brand-blue/60 group-hover:text-brand-blue dark:group-hover:border-blue-400/60 dark:group-hover:text-blue-400",
   },
   "04": {
-    labelText: "text-brand-violet dark:text-violet-400",
+    pillClass:
+      "border-brand-violet/20 bg-brand-violet/8 text-brand-violet group-hover:border-brand-violet/40 group-hover:bg-brand-violet/12 dark:border-violet-400/25 dark:bg-violet-500/15 dark:text-violet-300",
     indicatorHover:
       "group-hover:border-brand-violet/60 group-hover:text-brand-violet dark:group-hover:border-violet-400/60 dark:group-hover:text-violet-400",
   },
@@ -110,9 +114,9 @@ function ProcessRow({
       }}
       className={cn(
         "group grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-3.5 px-2 sm:grid-cols-[2.5rem_minmax(0,1fr)] sm:gap-x-4 sm:px-3",
-        "md:grid-cols-[2.5rem_7.75rem_minmax(0,1fr)_11.25rem] md:gap-x-3.5",
-        "lg:grid-cols-[2.5rem_8.75rem_minmax(0,1fr)_14.5rem] lg:gap-x-6 lg:px-4",
-        "xl:grid-cols-[2.5rem_9.5rem_minmax(0,1fr)_16.5rem] xl:gap-x-10",
+        "md:grid-cols-[2.5rem_11.25rem_minmax(0,1fr)_11.5rem] md:gap-x-4",
+        "lg:grid-cols-[2.5rem_12.5rem_minmax(0,1fr)_14.5rem] lg:gap-x-6 lg:px-4",
+        "xl:grid-cols-[2.5rem_13.25rem_minmax(0,1fr)_16.5rem] xl:gap-x-10",
         "transition-colors duration-200 motion-reduce:transition-none",
         "hover:bg-surface-subtle/80 dark:hover:bg-brand-navy-elevated/35"
       )}
@@ -166,20 +170,17 @@ function ProcessRow({
         )}
       </div>
 
-      {/* ── Track 2: Icon + Phase Label (Left on Desktop/Tablet, Header Row on Mobile) ── */}
+      {/* ── Track 2: Icon + Phase Pill (Left on Desktop/Tablet, Header Row on Mobile) ── */}
       <div className="col-start-2 min-w-0 pt-4 md:row-start-1 md:py-4 lg:py-5">
-        <div className="flex h-9 items-center gap-2 sm:h-10">
-          <ProcessStepIcon
-            step={item.step}
-            className={cn("size-3.5 shrink-0", accent.labelText)}
-          />
+        <div className="flex min-h-9 items-center sm:min-h-10">
           <span
             className={cn(
-              "font-mono text-[11px] font-semibold uppercase tracking-[0.14em]",
-              accent.labelText
+              "inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-3 py-1.5 font-sans text-xs font-semibold tracking-tight transition-colors duration-200",
+              accent.pillClass
             )}
           >
-            {item.duration}
+            <ProcessStepIcon step={item.step} className="size-3.5 shrink-0" />
+            <span>{item.duration}</span>
           </span>
         </div>
       </div>
@@ -225,10 +226,11 @@ export function EngagementSection() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 md:pl-14 md:pr-8 lg:pl-16 lg:pr-10 min-[1400px]:px-8">
         <SectionHeading
-          badge="Delivery Process"
-          title="From initial concept to production scale in four clear phases"
-          description="A structured, transparent engineering workflow built to keep business scope, system architecture, and delivery execution aligned."
+          badge="DELIVERY PROCESS"
+          title="How We Turn Ideas Into Successful Digital Products"
+          description="We follow a structured development process that keeps every project organized, transparent, and aligned with your business goals — from initial discussion to final delivery."
           align="left"
+          className="max-w-3xl"
         />
 
         {/* Four Compact Vertically Stacked Editorial Rows */}

@@ -47,12 +47,12 @@ const Footer = () => {
         >
           {/* ── Brand Column ──────────────────────────────────────── */}
           <div className="space-y-5 text-left sm:col-span-2 lg:col-span-4">
-            <BrandLogo showSubtitle />
+            <BrandLogo surface="navy" className="h-14 sm:h-16" />
 
             <p className="max-w-sm text-sm leading-relaxed text-slate-300">
-              Full-cycle product design, custom web and mobile engineering, and
-              AI workflow automation for growing startups and global
-              enterprises.
+              {BRAND_INFO.name} delivers innovative software development, web
+              solutions, SEO, and digital marketing services to help businesses
+              grow online across international markets.
             </p>
 
             <div className="flex flex-wrap items-center gap-2 pt-0.5">
@@ -78,7 +78,7 @@ const Footer = () => {
                 type="button"
                 size="sm"
                 className="group h-10 cursor-pointer rounded-xl bg-brand-blue px-4 text-sm font-semibold text-white transition-colors duration-200 hover:bg-brand-blue-hover motion-reduce:transition-none"
-                onClick={() => openInquiryModal("Web & SaaS Product")}
+                onClick={() => openInquiryModal("Web Development")}
               >
                 <span>Book a Discovery Call</span>
                 <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" />
@@ -177,7 +177,7 @@ const Footer = () => {
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <span className="inline-flex items-center gap-1.5 text-slate-300">
               <Globe aria-hidden="true" className="size-3.5 text-blue-400" />
-              <span>US · UK · India Delivery</span>
+              <span>Surat HQ · Global Remote</span>
             </span>
             <a
               href="#contact"

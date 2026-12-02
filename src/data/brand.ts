@@ -46,9 +46,10 @@ export const BRAND_INFO = {
   shortMark: "N",
   slogan: "Innovating Technology. Accelerating Growth.",
   tagline: "Software Development & Digital Marketing",
-  email: "hello@nexviontechnologies.com",
-  phone: "+1 (415) 890-4320",
-  whatsappNumber: "14158904320",
+  email: "admin@nexviontechnology.com",
+  phone: "+91 74287 30894",
+  whatsappNumber: "917428730894",
+  address: "Silver Stone, Katargam, Surat, Gujarat, India",
 
   whatsappMessage:
     "Hello Nexvion Technologies, I would like to discuss a project.",
@@ -57,7 +58,10 @@ export const BRAND_INFO = {
   badgeLabel: "International Delivery",
   badgeDetail: "Software, Web, SEO & Digital Growth Partner",
   offices: [
-    { city: "Surat HQ", region: "Gujarat, India · Engineering & Digital Studio" },
+    {
+      city: "Surat HQ",
+      region: "Silver Stone, Katargam, Surat, Gujarat, India",
+    },
     {
       city: "Global Remote",
       region: "Collaborating across US, UK, Europe & APAC",

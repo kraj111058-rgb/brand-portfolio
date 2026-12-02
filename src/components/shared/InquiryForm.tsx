@@ -12,10 +12,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  INQUIRY_BUDGET_OPTIONS,
-  INQUIRY_SERVICE_OPTIONS,
-} from "@/data/testimonials";
+import { INQUIRY_SERVICE_OPTIONS } from "@/data/testimonials";
 
 interface InquiryFormProps {
   defaultService?: string;
@@ -38,7 +35,7 @@ export function InquiryForm({
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
   const [service, setService] = useState<string>(initialService);
-  const [budget, setBudget] = useState<string>(INQUIRY_BUDGET_OPTIONS[1]);
+  const [budget, setBudget] = useState("");
   const [brief, setBrief] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
@@ -59,6 +56,12 @@ export function InquiryForm({
     }
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       nextErrors.email = "Please enter a valid business email address.";
+    }
+    const trimmedBudget = budget.trim();
+    if (!trimmedBudget) {
+      nextErrors.budget = "Please enter your estimated project budget.";
+    } else if (!/^\d+$/.test(trimmedBudget) || Number(trimmedBudget) <= 0) {
+      nextErrors.budget = "Please enter a valid budget amount greater than 0.";
     }
     if (brief.trim().length < 12) {
       nextErrors.brief =
@@ -101,6 +104,7 @@ export function InquiryForm({
             size="sm"
             onClick={() => {
               setSubmitted(false);
+              setBudget("");
               setBrief("");
               onSuccessDone?.();
             }}
@@ -202,25 +206,24 @@ export function InquiryForm({
 
         <Field.Root name="budget" className="flex flex-col gap-1.5">
           <Field.Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            Estimated Project Budget
+            Estimated Project Budget *
           </Field.Label>
-          <Select
-            value={budget}
-            onValueChange={(val) => {
-              if (val) setBudget(val);
-            }}
-          >
-            <SelectTrigger>
-              <SelectValue placeholder="Select a budget range" />
-            </SelectTrigger>
-            <SelectContent>
-              {INQUIRY_BUDGET_OPTIONS.map((option) => (
-                <SelectItem key={option} value={option}>
-                  {option}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <Field.Control
+            render={
+              <Input
+                type="text"
+                inputMode="numeric"
+                value={budget}
+                onChange={(e) => {
+                  const numericValue = e.target.value.replace(/\D/g, "");
+                  setBudget(numericValue);
+                  clearError("budget");
+                }}
+                placeholder="Enter your budget"
+              />
+            }
+          />
+          <Field.Error className="text-xs font-medium text-destructive" />
         </Field.Root>
       </div>
 

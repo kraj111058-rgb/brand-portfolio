@@ -4,6 +4,7 @@ import { CheckCircle2, MapPin } from "lucide-react";
 import { ContactLinks } from "@/components/shared/ContactLinks";
 import { InquiryForm } from "@/components/shared/InquiryForm";
 import { SectionHeading } from "@/components/shared/SectionHeading";
+import { BRAND_INFO } from "@/data/brand";
 import { EASE_CURVE, VIEWPORT_CONFIG } from "@/lib/motion";
 
 const CONTACT_HIGHLIGHTS = [
@@ -75,9 +76,7 @@ export function ContactSection() {
                   aria-hidden="true"
                   className="mt-0.5 size-4 shrink-0 text-violet-300"
                 />
-                <span>
-                  Headquartered in Surat, India — Working with businesses worldwide.
-                </span>
+                <span>{BRAND_INFO.address}</span>
               </div>
             </div>
           </motion.div>
